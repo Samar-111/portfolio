@@ -16,6 +16,7 @@ import {
   Workflow,
   CheckCircle2,
 } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 interface SkillItem {
   name: string;
@@ -205,104 +206,105 @@ export default function SkillsSection() {
     <section id="skills" className="py-24 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="space-y-3">
-            <div className="section-tag">
-              <Cpu className="w-3.5 h-3.5 text-[#ffdb70]" />
-              <span>Technical Capabilities</span>
+        <ScrollReveal direction="up" delay={0.1}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="space-y-3">
+              <div className="section-tag">
+                <Cpu className="w-3.5 h-3.5 text-[#ffdb70]" />
+                <span>Technical Capabilities</span>
+              </div>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+                Skills & <span className="text-gold-gradient">Expertise</span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl leading-relaxed">
+                Curated capabilities across agent orchestration, full-stack systems, algorithmic rigor, and database optimizations.
+              </p>
             </div>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
-              Skills & <span className="text-gold-gradient">Expertise</span>
-            </h2>
-            <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl leading-relaxed">
-              Curated capabilities across agent orchestration, full-stack systems, algorithmic rigor, and database optimizations.
-            </p>
-          </div>
 
-          {/* Category Filter Tabs */}
-          <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-[#101216] border border-white/10 overflow-x-auto scrollbar-none">
-            <button
-              onClick={() => setActiveTab('all')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all ${
-                activeTab === 'all'
-                  ? 'bg-[#ffdb70] text-[#0c0d10] font-bold shadow-md'
-                  : 'text-[#9ba1a5] hover:text-white'
-              }`}
-            >
-              All Domains
-            </button>
-            {skillCategories.map((c) => (
+            {/* Category Filter Tabs */}
+            <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-[#101216] border border-white/10 overflow-x-auto scrollbar-none">
               <button
-                key={c.id}
-                onClick={() => setActiveTab(c.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium whitespace-nowrap transition-all ${
-                  activeTab === c.id
+                onClick={() => setActiveTab('all')}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all ${
+                  activeTab === 'all'
                     ? 'bg-[#ffdb70] text-[#0c0d10] font-bold shadow-md'
                     : 'text-[#9ba1a5] hover:text-white'
                 }`}
               >
-                {c.title.split(' ')[0]}
+                All Domains
               </button>
-            ))}
+              {skillCategories.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => setActiveTab(c.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium whitespace-nowrap transition-all ${
+                    activeTab === c.id
+                      ? 'bg-[#ffdb70] text-[#0c0d10] font-bold shadow-md'
+                      : 'text-[#9ba1a5] hover:text-white'
+                  }`}
+                >
+                  {c.title.split(' ')[0]}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
-        {/* Editorial Typographic Bento Matrix */}
+        {/* Editorial Typographic Bento Matrix with Scroll-Driven Popups */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {displayedCategories.map((cat, idx) => {
             const Icon = cat.icon;
             return (
-              <motion.div
+              <ScrollReveal
                 key={cat.id}
-                layout
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="glass-card rounded-[32px] p-6 sm:p-8 border border-white/10 group hover:border-[#ffdb70]/40 transition-all duration-300"
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                distance={30}
+                delay={0.1 + idx * 0.08}
               >
-                {/* Category Header */}
-                <div className="flex items-center gap-3.5 pb-5 mb-6 border-b border-white/5">
-                  <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-[#ffdb70] group-hover:scale-110 transition-transform">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-[#ffdb70] transition-colors">
-                      {cat.title}
-                    </h3>
-                    <p className="text-xs font-mono text-[#71717a]">
-                      {cat.subtitle}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Typographic Skills List */}
-                <div className="space-y-4">
-                  {cat.skills.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="p-3.5 rounded-2xl bg-[#0d0f13] border border-white/5 hover:border-white/15 transition-all group/item"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                        <span className="text-sm font-bold text-white group-hover/item:text-[#ffdb70] transition-colors">
-                          {skill.name}
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-[#9ba1a5]">
-                            {skill.tag}
-                          </span>
-                          <span className="text-xs font-mono font-bold text-[#ffdb70]">
-                            {skill.level}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-xs text-[#a1a1aa] leading-relaxed">
-                        {skill.details}
+                <div className="glass-card rounded-[32px] p-6 sm:p-8 border border-white/10 group hover:border-[#ffdb70]/50 hover:shadow-[0_20px_50px_-15px_rgba(255,219,112,0.15)] transition-all duration-300">
+                  {/* Category Header */}
+                  <div className="flex items-center gap-3.5 pb-5 mb-6 border-b border-white/5">
+                    <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-[#ffdb70] group-hover:scale-110 transition-transform">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-white group-hover:text-[#ffdb70] transition-colors">
+                        {cat.title}
+                      </h3>
+                      <p className="text-xs font-mono text-[#71717a]">
+                        {cat.subtitle}
                       </p>
                     </div>
-                  ))}
+                  </div>
+
+                  {/* Typographic Skills List */}
+                  <div className="space-y-4">
+                    {cat.skills.map((skill) => (
+                      <div
+                        key={skill.name}
+                        className="p-3.5 rounded-2xl bg-[#0d0f13] border border-white/5 hover:border-white/20 hover:scale-[1.01] transition-all group/item"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                          <span className="text-sm font-bold text-white group-hover/item:text-[#ffdb70] transition-colors">
+                            {skill.name}
+                          </span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-[#9ba1a5]">
+                              {skill.tag}
+                            </span>
+                            <span className="text-xs font-mono font-bold text-[#ffdb70]">
+                              {skill.level}
+                            </span>
+                          </div>
+                        </div>
+                        <p className="text-xs text-[#a1a1aa] leading-relaxed">
+                          {skill.details}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </motion.div>
+              </ScrollReveal>
             );
           })}
         </div>

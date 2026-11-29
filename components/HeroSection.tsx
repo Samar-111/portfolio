@@ -20,8 +20,8 @@ import {
   Network,
   ChevronRight,
   ExternalLink,
-  Layers,
 } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 const rotatingRoles = [
   'AI & Full Stack Engineer',
@@ -132,301 +132,289 @@ export default function HeroSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Availability & Distinction Header Pills */}
-        <div className="flex flex-wrap items-center gap-3 mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121418] border border-white/10 shadow-inner">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="font-mono text-xs text-[#d6d6d6]">
-              Available for Software Engineering & AI Roles • 2027 Grad
-            </span>
-          </div>
+        <ScrollReveal direction="down" delay={0.1}>
+          <div className="flex flex-wrap items-center gap-3 mb-8">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121418] border border-white/10 shadow-inner">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span className="font-mono text-xs text-[#d6d6d6]">
+                Available for Software Engineering & AI Roles • 2027 Grad
+              </span>
+            </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/5 text-xs font-mono text-[#9ba1a5]">
-            <Sparkles className="w-3.5 h-3.5 text-[#ffdb70]" />
-            <span>VIT Bhopal CGPA: <strong className="text-white">8.69 / 10.00</strong></span>
-          </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/5 text-xs font-mono text-[#9ba1a5]">
+              <Sparkles className="w-3.5 h-3.5 text-[#ffdb70]" />
+              <span>VIT Bhopal CGPA: <strong className="text-white">8.69 / 10.00</strong></span>
+            </div>
 
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/5 text-xs font-mono text-[#9ba1a5]">
-            <Trophy className="w-3.5 h-3.5 text-[#ffdb70]" />
-            <span>Codeforces Specialist (1421)</span>
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/5 text-xs font-mono text-[#9ba1a5]">
+              <Trophy className="w-3.5 h-3.5 text-[#ffdb70]" />
+              <span>Codeforces Specialist (1421)</span>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Hero Editorial Composition */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
           {/* Left Column: Oversized Intro & Rotating Role Ticker */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-3">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#ffdb70] font-semibold flex items-center gap-2">
-                <span>Personal Developer Portfolio</span>
-                <span className="w-10 h-[1px] bg-[#ffdb70]/40" />
-              </p>
+            <ScrollReveal direction="up" delay={0.15}>
+              <div className="space-y-3">
+                <p className="font-mono text-xs uppercase tracking-widest text-[#ffdb70] font-semibold flex items-center gap-2">
+                  <span>Personal Developer Portfolio</span>
+                  <span className="w-10 h-[1px] bg-[#ffdb70]/40" />
+                </p>
 
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.04]">
-                Hi, I'm <br className="hidden sm:block" />
-                <span className="text-gold-gradient">Samar Anand</span>.
-              </h1>
+                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.04]">
+                  Hi, I'm <br className="hidden sm:block" />
+                  <span className="text-gold-gradient">Samar Anand</span>.
+                </h1>
 
-              {/* Dynamic Animated Role Headline */}
-              <div className="h-10 sm:h-12 flex items-center">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={rotatingRoles[roleIndex]}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -15 }}
-                    transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="text-lg sm:text-2xl font-mono font-bold text-[#d4d4d8] flex items-center gap-2"
-                  >
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#ffdb70]" />
-                    <span>{rotatingRoles[roleIndex]}</span>
-                  </motion.div>
-                </AnimatePresence>
+                {/* Dynamic Animated Role Headline */}
+                <div className="h-10 sm:h-12 flex items-center">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={rotatingRoles[roleIndex]}
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -15 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                      className="text-lg sm:text-2xl font-mono font-bold text-[#d4d4d8] flex items-center gap-2"
+                    >
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#ffdb70]" />
+                      <span>{rotatingRoles[roleIndex]}</span>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <p className="text-base sm:text-lg text-[#a1a1aa] font-normal leading-relaxed pt-2 max-w-2xl">
+                  Translating complex distributed systems & agentic AI architectures into resilient, high-performance digital platforms.
+                </p>
               </div>
+            </ScrollReveal>
 
-              <p className="text-base sm:text-lg text-[#a1a1aa] font-normal leading-relaxed pt-2 max-w-2xl">
-                Translating complex distributed systems & agentic AI architectures into resilient, high-performance digital platforms.
-              </p>
-            </div>
-
-            <div className="space-y-3 text-xs sm:text-sm text-[#71717a] leading-relaxed border-l-2 border-[#ffdb70]/30 pl-4 py-1 max-w-2xl">
-              <p>
-                Computer Science undergraduate at <strong className="text-white font-medium">VIT Bhopal University</strong> (CGPA: <strong className="text-white font-mono">8.69 / 10.00</strong>) specializing in <span className="text-[#ffdb70] font-semibold">Artificial Intelligence & Machine Learning</span>.
-              </p>
-              <p>
-                Selected into the prestigious <strong className="text-white">AlgoUniversity Programming Camp</strong> from among 60,000+ applicants and inducted into their Hall of Fame. Solved 300+ problems across LeetCode & competitive programming circuits.
-              </p>
-            </div>
+            <ScrollReveal direction="up" delay={0.25}>
+              <div className="space-y-3 text-xs sm:text-sm text-[#71717a] leading-relaxed border-l-2 border-[#ffdb70]/30 pl-4 py-1 max-w-2xl">
+                <p>
+                  Computer Science undergraduate at <strong className="text-white font-medium">VIT Bhopal University</strong> (CGPA: <strong className="text-white font-mono">8.69 / 10.00</strong>) specializing in <span className="text-[#ffdb70] font-semibold">Artificial Intelligence & Machine Learning</span>.
+                </p>
+                <p>
+                  Selected into the prestigious <strong className="text-white">AlgoUniversity Programming Camp</strong> from among 60,000+ applicants and inducted into their Hall of Fame. Solved 300+ problems across LeetCode & competitive programming circuits.
+                </p>
+              </div>
+            </ScrollReveal>
 
             {/* Quick Actions Dock */}
-            <div className="flex flex-wrap items-center gap-3 pt-3">
-              <a
-                href="#projects"
-                className="futuristic-btn px-6 py-3.5 rounded-full text-xs font-mono font-bold flex items-center gap-2 shadow-[0_4px_25px_rgba(255,219,112,0.3)] hover:scale-105 active:scale-95 transition-all"
-              >
-                <span>Explore Selected Works</span>
-                <ArrowDown className="w-3.5 h-3.5" />
-              </a>
-
-              <a
-                href="/resume.pdf"
-                download="Samar_Anand_Resume.pdf"
-                className="futuristic-outline-btn px-5 py-3.5 rounded-full text-xs font-mono font-semibold flex items-center gap-2"
-              >
-                <FileDown className="w-3.5 h-3.5 text-[#ffdb70]" />
-                <span>Resume (PDF)</span>
-              </a>
-
-              <button
-                onClick={handleCopyEmail}
-                className="px-4 py-3.5 rounded-full bg-[#121418] border border-white/10 text-xs font-mono text-[#d6d6d6] hover:text-white hover:border-[#ffdb70]/40 transition-all flex items-center gap-2 group"
-                title="Copy samaranand9798@gmail.com"
-              >
-                <Mail className="w-3.5 h-3.5 text-[#ffdb70]" />
-                <span className="hidden sm:inline">samaranand9798@gmail.com</span>
-                <span className="sm:hidden">Copy Email</span>
-                {copiedEmail ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 text-[#71717a] group-hover:text-white transition-colors" />
-                )}
-              </button>
-            </div>
-
-            {/* Social Links Dock */}
-            <div className="flex items-center gap-2 pt-2">
-              <span className="text-xs font-mono text-[#71717a] mr-2">Profiles:</span>
-              <a
-                href="https://github.com/Samar-111"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-2xl bg-[#121418] border border-white/10 text-[#d6d6d6] hover:text-[#ffdb70] hover:border-[#ffdb70]/40 hover:scale-110 transition-all shadow-sm"
-                title="GitHub: Samar-111"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/samar-anand-a87642287/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-2xl bg-[#121418] border border-white/10 text-[#d6d6d6] hover:text-[#ffdb70] hover:border-[#ffdb70]/40 hover:scale-110 transition-all shadow-sm"
-                title="LinkedIn: Samar Anand"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href="https://leetcode.com/u/Sam9798/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-2xl bg-[#121418] border border-white/10 text-[#d6d6d6] hover:text-[#ffdb70] hover:border-[#ffdb70]/40 hover:scale-110 transition-all shadow-sm"
-                title="LeetCode: Sam9798"
-              >
-                <Code2 className="w-4 h-4" />
-              </a>
-              <a
-                href="https://codeforces.com/profile/Samar__009"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-2xl bg-[#121418] border border-white/10 text-[#d6d6d6] hover:text-[#ffdb70] hover:border-[#ffdb70]/40 hover:scale-110 transition-all shadow-sm"
-                title="Codeforces: Samar__009 (Specialist)"
-              >
-                <Trophy className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Distinctive Layered Portrait Composition */}
-          <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
-            <div className="relative group w-full max-w-[340px]">
-              {/* Illuminated back glow */}
-              <div className="absolute -inset-2 rounded-[36px] bg-gradient-to-tr from-[#ffdb70]/25 via-transparent to-[#0080ff]/20 opacity-60 blur-xl group-hover:opacity-100 transition-opacity duration-700" />
-
-              {/* Main Portrait Card */}
-              <div className="glass-card rounded-[32px] p-4 relative overflow-hidden border border-white/10 shadow-2xl">
-                <div className="w-full aspect-[4/5] rounded-[24px] overflow-hidden bg-[#181a20] relative">
-                  <img
-                    src="/avatar.jpg"
-                    alt="Samar Anand"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-
-                  {/* Overlaid Bottom Card Badge */}
-                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-2xl bg-[#0e1014]/90 backdrop-blur-md border border-white/10">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-white">Samar Anand</span>
-                      <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        Active
-                      </span>
-                    </div>
-                    <p className="text-[11px] font-mono text-[#ffdb70] mt-0.5">
-                      VIT Bhopal • CGPA 8.69
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Pill Badge 1 */}
-              <div className="absolute -top-3 -left-4 px-3 py-1.5 rounded-full bg-[#121418]/95 border border-white/10 backdrop-blur-md shadow-xl text-[11px] font-mono font-medium text-white flex items-center gap-1.5">
-                <Brain className="w-3.5 h-3.5 text-[#ffdb70]" />
-                <span>Multi-Agent AI</span>
-              </div>
-
-              {/* Floating Pill Badge 2 */}
-              <div className="absolute -bottom-3 -right-3 px-3 py-1.5 rounded-full bg-[#121418]/95 border border-white/10 backdrop-blur-md shadow-xl text-[11px] font-mono font-medium text-white flex items-center gap-1.5">
-                <Trophy className="w-3.5 h-3.5 text-[#ffdb70]" />
-                <span>AlgoUniversity HoF</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Flagship Systems Mesh (Horizontal Interactive Strip) */}
-        <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 relative overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-6 border-b border-white/5 gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-white/5 text-[#ffdb70]">
-                <Network className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="text-xs font-mono font-bold text-white uppercase tracking-wider block">
-                  Core Engineering Systems Mesh
-                </span>
-                <span className="text-[11px] font-mono text-[#71717a]">
-                  Click to inspect live system specifications
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#ffdb70] animate-pulse" />
-              <span className="text-xs font-mono text-[#9ba1a5]">4 Flagship Architectures</span>
-            </div>
-          </div>
-
-          {/* 4 System Tabs */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-            {flagshipNodes.map((node, idx) => {
-              const Icon = node.icon;
-              const isSelected = activeNodeIndex === idx;
-              return (
-                <button
-                  key={node.id}
-                  onClick={() => setActiveNodeIndex(idx)}
-                  className={`p-4 rounded-2xl border text-left transition-all duration-300 ${
-                    isSelected
-                      ? 'bg-[#1b1e24] border-[#ffdb70] shadow-[0_0_25px_rgba(255,219,112,0.18)]'
-                      : 'bg-[#101216]/80 border-white/5 hover:border-white/20'
-                  }`}
+            <ScrollReveal direction="up" delay={0.3}>
+              <div className="flex flex-wrap items-center gap-3 pt-3">
+                <a
+                  href="#projects"
+                  className="futuristic-btn px-6 py-3.5 rounded-full text-xs font-mono font-bold flex items-center gap-2 shadow-[0_4px_25px_rgba(255,219,112,0.3)] hover:scale-105 active:scale-95 transition-all"
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <Icon className={`w-4 h-4 ${isSelected ? 'text-[#ffdb70]' : 'text-[#71717a]'}`} />
-                    <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-[#ffdb70] shadow-[0_0_8px_#ffdb70]' : 'bg-transparent'}`} />
-                  </div>
-                  <h4 className="text-sm font-bold text-white truncate">{node.title}</h4>
-                  <p className="text-[10px] font-mono text-[#9ba1a5] truncate mt-0.5">{node.tag}</p>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active System Readout Banner */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeNode.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
-              className="p-5 sm:p-6 rounded-2xl bg-[#0c0e12] border border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-            >
-              <div className="space-y-2 max-w-2xl">
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono text-[#ffdb70] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#ffdb70]/10 border border-[#ffdb70]/25">
-                    {activeNode.role}
-                  </span>
-                  <span className="text-xs font-mono text-white font-bold">{activeNode.title}</span>
-                </div>
-                <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed">
-                  {activeNode.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {activeNode.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/5 border border-white/5 text-[#d4d4d8]"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Metrics & Link */}
-              <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-4 shrink-0 border-t sm:border-t-0 sm:border-l border-white/5 pt-4 sm:pt-0 sm:pl-6">
-                <div className="grid grid-cols-3 sm:grid-cols-1 gap-2 text-center sm:text-right font-mono">
-                  {activeNode.metrics.map((m) => (
-                    <div key={m.label} className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
-                      <span className="text-[10px] text-[#71717a] uppercase">{m.label}:</span>
-                      <span className="text-xs font-bold text-[#ffdb70]">{m.value}</span>
-                    </div>
-                  ))}
-                </div>
+                  <span>Explore Selected Works</span>
+                  <ArrowDown className="w-3.5 h-3.5" />
+                </a>
 
                 <a
-                  href={activeNode.link}
-                  className="futuristic-outline-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold flex items-center gap-1.5"
+                  href="/resume.pdf"
+                  download="Samar_Anand_Resume.pdf"
+                  className="futuristic-outline-btn px-5 py-3.5 rounded-full text-xs font-mono font-semibold flex items-center gap-2"
                 >
-                  <span>Explore Case Study</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  <FileDown className="w-3.5 h-3.5 text-[#ffdb70]" />
+                  <span>Resume (PDF)</span>
+                </a>
+
+                <button
+                  onClick={handleCopyEmail}
+                  className="px-4 py-3.5 rounded-full bg-[#121418] border border-white/10 text-xs font-mono text-[#d6d6d6] hover:text-white hover:border-[#ffdb70]/40 transition-all flex items-center gap-2 group"
+                  title="Copy samaranand9798@gmail.com"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#ffdb70]" />
+                  <span className="hidden sm:inline">samaranand9798@gmail.com</span>
+                  <span className="sm:hidden">Copy Email</span>
+                  {copiedEmail ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 text-[#71717a] group-hover:text-white transition-colors" />
+                  )}
+                </button>
+              </div>
+            </ScrollReveal>
+
+            {/* Social Links Dock */}
+            <ScrollReveal direction="up" delay={0.35}>
+              <div className="flex items-center gap-2 pt-2">
+                <span className="text-xs font-mono text-[#71717a] mr-2">Profiles:</span>
+                <a
+                  href="https://github.com/Samar-111"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-2xl bg-[#121418] border border-white/10 text-[#d6d6d6] hover:text-[#ffdb70] hover:border-[#ffdb70]/40 hover:scale-110 transition-all shadow-sm"
+                  title="GitHub: Samar-111"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/samar-anand-a87642287/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-2xl bg-[#121418] border border-white/10 text-[#d6d6d6] hover:text-[#ffdb70] hover:border-[#ffdb70]/40 hover:scale-110 transition-all shadow-sm"
+                  title="LinkedIn: Samar Anand"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://leetcode.com/u/Sam9798/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-2xl bg-[#121418] border border-white/10 text-[#d6d6d6] hover:text-[#ffdb70] hover:border-[#ffdb70]/40 hover:scale-110 transition-all shadow-sm"
+                  title="LeetCode: Sam9798"
+                >
+                  <Code2 className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://codeforces.com/profile/Samar__009"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-2xl bg-[#121418] border border-white/10 text-[#d6d6d6] hover:text-[#ffdb70] hover:border-[#ffdb70]/40 hover:scale-110 transition-all shadow-sm"
+                  title="Codeforces: Samar__009 (Specialist)"
+                >
+                  <Trophy className="w-4 h-4" />
                 </a>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </ScrollReveal>
+          </div>
+
+          {/* Right Column: Clean, Professional Profile Photo Composition */}
+          {/* Note: Completely removed Multi-Agent AI badge, AlgoUniversity HoF badge, Active badge, and SVG overlays */}
+          <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
+            <ScrollReveal direction="pop" delay={0.25} className="w-full max-w-[340px]">
+              <div className="relative group w-full">
+                {/* Subtle back ambient glow */}
+                <div className="absolute -inset-2 rounded-[36px] bg-gradient-to-tr from-[#ffdb70]/20 via-transparent to-[#0080ff]/15 opacity-50 blur-xl group-hover:opacity-80 transition-opacity duration-700" />
+
+                {/* Pristine Photograph Container — 100% clean, original face preserved */}
+                <div className="glass-card rounded-[32px] p-3 relative overflow-hidden border border-white/10 shadow-2xl">
+                  <div className="w-full aspect-[4/5] rounded-[24px] overflow-hidden bg-[#181a20] relative">
+                    <img
+                      src="/avatar.jpg"
+                      alt="Samar Anand"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
+
+        {/* Flagship Systems Mesh (Progressive Reveal Panel) */}
+        <ScrollReveal direction="up" delay={0.35}>
+          <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 relative overflow-hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-6 border-b border-white/5 gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 rounded-xl bg-white/5 text-[#ffdb70]">
+                  <Network className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-xs font-mono font-bold text-white uppercase tracking-wider block">
+                    Core Engineering Systems Mesh
+                  </span>
+                  <span className="text-[11px] font-mono text-[#71717a]">
+                    Click to inspect live system specifications
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#ffdb70] animate-pulse" />
+                <span className="text-xs font-mono text-[#9ba1a5]">4 Flagship Architectures</span>
+              </div>
+            </div>
+
+            {/* 4 System Tabs */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+              {flagshipNodes.map((node, idx) => {
+                const Icon = node.icon;
+                const isSelected = activeNodeIndex === idx;
+                return (
+                  <button
+                    key={node.id}
+                    onClick={() => setActiveNodeIndex(idx)}
+                    className={`p-4 rounded-2xl border text-left transition-all duration-300 ${
+                      isSelected
+                        ? 'bg-[#1b1e24] border-[#ffdb70] shadow-[0_0_25px_rgba(255,219,112,0.18)]'
+                        : 'bg-[#101216]/80 border-white/5 hover:border-white/20'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <Icon className={`w-4 h-4 ${isSelected ? 'text-[#ffdb70]' : 'text-[#71717a]'}`} />
+                      <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-[#ffdb70] shadow-[0_0_8px_#ffdb70]' : 'bg-transparent'}`} />
+                    </div>
+                    <h4 className="text-sm font-bold text-white truncate">{node.title}</h4>
+                    <p className="text-[10px] font-mono text-[#9ba1a5] truncate mt-0.5">{node.tag}</p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active System Readout Banner */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeNode.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="p-5 sm:p-6 rounded-2xl bg-[#0c0e12] border border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+              >
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono text-[#ffdb70] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#ffdb70]/10 border border-[#ffdb70]/25">
+                      {activeNode.role}
+                    </span>
+                    <span className="text-xs font-mono text-white font-bold">{activeNode.title}</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed">
+                    {activeNode.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {activeNode.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/5 border border-white/5 text-[#d4d4d8]"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Metrics & Link */}
+                <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-4 shrink-0 border-t sm:border-t-0 sm:border-l border-white/5 pt-4 sm:pt-0 sm:pl-6">
+                  <div className="grid grid-cols-3 sm:grid-cols-1 gap-2 text-center sm:text-right font-mono">
+                    {activeNode.metrics.map((m) => (
+                      <div key={m.label} className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
+                        <span className="text-[10px] text-[#71717a] uppercase">{m.label}:</span>
+                        <span className="text-xs font-bold text-[#ffdb70]">{m.value}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <a
+                    href={activeNode.link}
+                    className="futuristic-outline-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold flex items-center gap-1.5"
+                  >
+                    <span>Explore Case Study</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );
