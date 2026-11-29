@@ -2,9 +2,20 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, ExternalLink, Eye, X, CheckCircle2, Activity, Zap } from 'lucide-react';
+import {
+  Github,
+  ExternalLink,
+  Eye,
+  X,
+  CheckCircle2,
+  Activity,
+  Zap,
+  FolderGit2,
+  Layers,
+  ArrowUpRight,
+} from 'lucide-react';
 
-interface Project {
+export interface Project {
   id: string;
   title: string;
   subtitle: string;
@@ -21,7 +32,7 @@ interface Project {
   metrics: { label: string; value: string }[];
 }
 
-const projectsData: Project[] = [
+export const projectsData: Project[] = [
   {
     id: 'cartpilot-ai',
     title: 'CartPilot AI',
@@ -212,61 +223,80 @@ export default function PortfolioSection() {
       : projectsData.filter((p) => p.category === selectedCategory);
 
   return (
-    <div className="space-y-8">
-      <div>
-        <div className="flex items-center justify-between gap-2 mb-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight article-title">
-            Projects
-          </h2>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/60" />
-            <span className="w-1 h-1 rounded-full bg-emerald-400/30" />
+    <section id="projects" className="py-20 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="space-y-3">
+            <div className="section-tag">
+              <Zap className="w-3.5 h-3.5 text-[#ffdb70]" />
+              <span>Engineered Systems</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+              Featured <span className="text-gold-gradient">Projects</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl leading-relaxed">
+              Production-ready platforms spanning multi-agent autonomous coordination, real-time clinical triage engines, and in-browser developer sandboxes.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs font-mono text-[#9ba1a5]">
+            <Layers className="w-4 h-4 text-[#ffdb70]" />
+            <span>Showing {filteredProjects.length} of {projectsData.length} Platforms</span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 mb-8 font-sans text-xs">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-xl font-mono text-xs transition-all duration-300 ${
-                selectedCategory === cat
-                  ? 'bg-[#ffdb70] text-[#0c0d10] font-bold shadow-[0_0_15px_rgba(255,219,112,0.4)]'
-                  : 'futuristic-outline-btn hover:text-white'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Category Filter Pills (Fluid Dock) */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
+          {categories.map((cat) => {
+            const isSelected = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`relative px-4 py-2 rounded-2xl font-mono text-xs whitespace-nowrap transition-all duration-300 ${
+                  isSelected
+                    ? 'text-[#0c0d10] font-bold shadow-[0_0_20px_rgba(255,219,112,0.35)]'
+                    : 'bg-[#121418] border border-white/5 text-[#a1a1aa] hover:text-white hover:border-white/20'
+                }`}
+              >
+                {isSelected && (
+                  <motion.div
+                    layoutId="activeCategoryPill"
+                    className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#ffdb70] to-[#ffc93e]"
+                    transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{cat}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project, idx) => (
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 15 }}
+              layout
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="vcard-item-bg rounded-2xl p-5 flex flex-col justify-between group overflow-hidden relative"
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              className="glass-card rounded-3xl p-6 flex flex-col justify-between group relative overflow-hidden"
             >
               <div>
-                <div className="relative rounded-xl bg-[#222226] border border-[#2e2e32] p-4 mb-4 flex items-center justify-between group-hover:border-[#ffdb70]/40 transition-colors">
-                  <div>
-                    <span className="text-[10px] font-mono text-[#ffdb70] uppercase tracking-wider block mb-1 flex items-center gap-1">
-                      <Zap className="w-3 h-3 text-[#ffdb70]" />
-                      {project.category}
-                    </span>
-                    <h3 className="text-lg font-bold text-white group-hover:text-[#ffdb70] transition-colors">
-                      {project.title}
-                    </h3>
-                  </div>
+                {/* Header: Tag + Actions */}
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-[#ffdb70] uppercase font-semibold">
+                    <Zap className="w-3 h-3 text-[#ffdb70]" />
+                    <span className="truncate max-w-[170px]">{project.category}</span>
+                  </span>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => setActiveModalProject(project)}
-                      className="vcard-icon-box p-2.5 rounded-xl text-[#ffdb70] hover:scale-110 hover:border-[#ffdb70]/50 transition-all shadow-sm"
-                      title="View Architecture Details"
+                      className="p-2 rounded-xl bg-white/5 border border-white/10 text-[#a1a1aa] hover:text-white hover:border-[#ffdb70]/50 transition-all"
+                      title="Inspect System Architecture"
                     >
                       <Eye className="w-4 h-4" />
                     </button>
@@ -274,55 +304,72 @@ export default function PortfolioSection() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="vcard-icon-box p-2.5 rounded-xl text-white hover:text-[#ffdb70] hover:scale-110 transition-all shadow-sm"
-                      title="GitHub Repository"
+                      className="p-2 rounded-xl bg-white/5 border border-white/10 text-[#a1a1aa] hover:text-[#ffdb70] hover:border-[#ffdb70]/50 transition-all"
+                      title="Open GitHub Repository"
                     >
                       <Github className="w-4 h-4" />
                     </a>
                   </div>
                 </div>
 
-                <p className="text-[#d6d6d6] text-xs leading-relaxed mb-4">
+                {/* Title & Subtitle */}
+                <h3 className="text-xl font-bold text-white group-hover:text-[#ffdb70] transition-colors mb-1">
+                  {project.title}
+                </h3>
+                <p className="text-xs font-mono text-[#9ba1a5] mb-3 leading-relaxed">
+                  {project.subtitle}
+                </p>
+
+                {/* Description */}
+                <p className="text-xs text-[#a1a1aa] leading-relaxed mb-4 line-clamp-3">
                   {project.description}
                 </p>
 
-                <div className="grid grid-cols-3 gap-2 mb-4 p-2.5 rounded-xl bg-[#222226] border border-[#2e2e32] font-mono text-center">
+                {/* Key Metrics HUD */}
+                <div className="grid grid-cols-3 gap-2 mb-4 p-2.5 rounded-2xl bg-[#0e1013] border border-white/5 font-mono text-center">
                   {project.metrics.map((m) => (
                     <div key={m.label} className="flex flex-col">
-                      <span className="text-[9px] text-[#9f9f9f] uppercase">{m.label}</span>
-                      <span className="text-xs font-bold text-[#ffdb70]">{m.value}</span>
+                      <span className="text-[9px] text-[#71717a] uppercase truncate">{m.label}</span>
+                      <span className="text-xs font-bold text-[#ffdb70] truncate">{m.value}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.tech.map((t) => (
+                {/* Tech Stack Pills */}
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.tech.slice(0, 5).map((t) => (
                     <span
                       key={t}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#222226] border border-[#2e2e32] text-[#d6d6d6] group-hover:border-[#ffdb70]/30 transition-colors"
+                      className="px-2.5 py-1 rounded-xl text-[10px] font-mono bg-white/5 border border-white/5 text-[#d4d4d8] group-hover:border-white/10 transition-colors"
                     >
                       {t}
                     </span>
                   ))}
+                  {project.tech.length > 5 && (
+                    <span className="px-2 py-1 rounded-xl text-[10px] font-mono bg-white/5 border border-white/5 text-[#71717a]">
+                      +{project.tech.length - 5}
+                    </span>
+                  )}
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#2e2e32] flex items-center justify-between">
+              {/* Card Footer Actions */}
+              <div className="pt-4 border-t border-white/5 flex items-center justify-between">
                 <button
                   onClick={() => setActiveModalProject(project)}
-                  className="text-xs font-mono text-[#ffdb70] hover:underline font-semibold flex items-center gap-1 group/btn"
+                  className="text-xs font-mono font-semibold text-[#ffdb70] hover:text-white flex items-center gap-1 group/btn transition-colors"
                 >
-                  <span>Architecture & Details</span>
-                  <span className="group-hover/btn:translate-x-1 transition-transform">↗</span>
+                  <span>System Architecture</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                 </button>
 
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-mono text-[#9f9f9f] hover:text-white flex items-center gap-1"
+                  className="text-xs font-mono text-[#71717a] hover:text-white flex items-center gap-1 transition-colors"
                 >
-                  <span>Source Code</span>
+                  <span>Repository</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
@@ -331,39 +378,58 @@ export default function PortfolioSection() {
         </div>
       </div>
 
+      {/* Architecture Detail Modal */}
       <AnimatePresence>
         {activeModalProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 10 }}
+              initial={{ opacity: 0, scale: 0.94, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: 10 }}
-              className="vcard-card p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative shadow-[0_20px_70px_rgba(0,0,0,0.8)] border border-[#ffdb70]/30"
+              exit={{ opacity: 0, scale: 0.94, y: 15 }}
+              className="glass-panel p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative rounded-3xl border border-[#ffdb70]/30 shadow-[0_25px_80px_rgba(0,0,0,0.9)]"
             >
               <button
                 onClick={() => setActiveModalProject(null)}
-                className="absolute top-4 right-4 p-2 rounded-xl bg-[#222226] text-[#d6d6d6] hover:text-white border border-[#2e2e32] hover:border-[#ffdb70]/50 transition-colors"
+                className="absolute top-5 right-5 p-2 rounded-2xl bg-white/5 text-[#a1a1aa] hover:text-white border border-white/10 hover:border-[#ffdb70]/50 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="mb-4">
-                <span className="text-xs font-mono text-[#ffdb70] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="mb-5 pr-8">
+                <span className="text-xs font-mono text-[#ffdb70] uppercase tracking-wider flex items-center gap-1.5 font-semibold">
                   <Activity className="w-3.5 h-3.5" />
                   {activeModalProject.category}
                 </span>
-                <h3 className="text-2xl font-extrabold text-white mt-1">{activeModalProject.title}</h3>
-                <p className="text-xs font-mono text-[#ffdb70] mt-0.5">{activeModalProject.subtitle}</p>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">
+                  {activeModalProject.title}
+                </h3>
+                <p className="text-xs font-mono text-[#9ba1a5] mt-1">
+                  {activeModalProject.subtitle}
+                </p>
               </div>
 
+              {/* Metrics Row */}
+              <div className="grid grid-cols-3 gap-2.5 mb-6 p-3 rounded-2xl bg-[#0d0f13] border border-white/5 font-mono text-center">
+                {activeModalProject.metrics.map((m) => (
+                  <div key={m.label} className="flex flex-col">
+                    <span className="text-[10px] text-[#71717a] uppercase">{m.label}</span>
+                    <span className="text-sm font-bold text-[#ffdb70]">{m.value}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Architectural Highlights */}
               <div className="mb-6">
-                <h4 className="text-xs font-mono uppercase text-[#9f9f9f] mb-3 flex items-center gap-1.5 font-semibold tracking-wider">
+                <h4 className="text-xs font-mono uppercase text-[#a1a1aa] mb-3 flex items-center gap-2 font-semibold tracking-wider">
                   <CheckCircle2 className="w-4 h-4 text-[#ffdb70]" />
                   System Architecture & Production Highlights
                 </h4>
                 <ul className="space-y-2.5">
                   {activeModalProject.fullDetails.map((detail, i) => (
-                    <li key={i} className="text-xs text-[#d6d6d6] leading-relaxed flex items-start gap-2 bg-[#1c1c20] p-3.5 rounded-xl border border-[#2e2e32]">
+                    <li
+                      key={i}
+                      className="text-xs text-[#d4d4d8] leading-relaxed flex items-start gap-2.5 bg-[#14161a] p-3.5 rounded-2xl border border-white/5"
+                    >
                       <span className="text-[#ffdb70] font-bold mt-0.5">•</span>
                       <span>{detail}</span>
                     </li>
@@ -371,23 +437,30 @@ export default function PortfolioSection() {
                 </ul>
               </div>
 
+              {/* Tech Stack */}
               <div className="mb-6">
-                <h4 className="text-xs font-mono uppercase text-[#9f9f9f] mb-2 font-semibold tracking-wider">Tech Stack Implemented</h4>
-                <div className="flex flex-wrap gap-1.5">
+                <h4 className="text-xs font-mono uppercase text-[#a1a1aa] mb-2.5 font-semibold tracking-wider">
+                  Tech Stack Implemented
+                </h4>
+                <div className="flex flex-wrap gap-2">
                   {activeModalProject.tech.map((t) => (
-                    <span key={t} className="px-2.5 py-1 rounded text-xs font-mono bg-[#222226] border border-[#2e2e32] text-[#ffdb70]">
+                    <span
+                      key={t}
+                      className="px-3 py-1 rounded-xl text-xs font-mono bg-[#181a1f] border border-white/10 text-[#ffdb70]"
+                    >
                       {t}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#2e2e32] flex items-center justify-between">
+              {/* Action Buttons */}
+              <div className="pt-5 border-t border-white/10 flex items-center justify-between">
                 <a
                   href={activeModalProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="futuristic-btn px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-lg"
+                  className="futuristic-btn px-5 py-2.5 rounded-2xl text-xs font-mono font-bold flex items-center gap-2 shadow-lg"
                 >
                   <Github className="w-4 h-4" />
                   <span>View GitHub Repository</span>
@@ -395,7 +468,7 @@ export default function PortfolioSection() {
 
                 <button
                   onClick={() => setActiveModalProject(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-mono text-[#9f9f9f] hover:text-white"
+                  className="px-4 py-2 rounded-2xl text-xs font-mono text-[#a1a1aa] hover:text-white"
                 >
                   Close
                 </button>
@@ -404,6 +477,6 @@ export default function PortfolioSection() {
           </div>
         )}
       </AnimatePresence>
-    </div>
+    </section>
   );
 }

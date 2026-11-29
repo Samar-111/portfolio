@@ -9,9 +9,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Samar Anand | Personal Portfolio",
+  title: "Samar Anand | AI & Full Stack Engineer",
   description:
-    "Personal Portfolio of Samar Anand — B.Tech Computer Science (AI & ML) student at VIT Bhopal University. Engineer of CartPilot AI Multi-Agent System, MedQueue AI, VibeCode AI IDE, and Nexus Cart.",
+    "Portfolio of Samar Anand — B.Tech Computer Science (AI & ML) student at VIT Bhopal University (CGPA: 8.69 / 10.00). Architect of CartPilot AI multi-agent workforce, MedQueue AI clinical intake, and VibeCode browser IDE.",
 };
 
 export default function RootLayout({
@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className={`${manrope.variable} antialiased bg-[#121212] text-[#fafafa]`}>
+      <body className={`${manrope.variable} antialiased bg-[#050507] text-[#fafafa]`}>
         {children}
       </body>
     </html>

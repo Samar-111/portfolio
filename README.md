@@ -35,22 +35,22 @@
 
 ## ✨ Overview
 
-A high-performance **vCard Split Sidebar & Tabbed Navigation** personal developer portfolio built for **Samar Anand** (B.Tech Computer Science student specializing in AI & Machine Learning at **VIT Bhopal University**, CGPA: **8.69 / 10.00**).
+An editorial, high-performance developer portfolio built for **Samar Anand** (B.Tech Computer Science student specializing in AI & Machine Learning at **VIT Bhopal University**, CGPA: **8.69 / 10.00**).
 
-Engineered with dark onyx glassmorphism aesthetics, warm gold accents (`#ffdb70`), futuristic glowing buffer animations, interactive telemetry sandboxes, filterable project showcases, and career timelines.
+Engineered with deep obsidian glassmorphism aesthetics, warm gold highlights (`#ffdb70`), floating frosted island navigation dock, interactive telemetry mesh, filterable project showcases with architectural modals, and comprehensive career timelines.
 
 ---
 
 ## 🎨 Key Features
 
-- **vCard Profile Sidebar**: Fixed left sidebar carrying profile headshot photo, role badge (*AI & Full Stack Engineer*), system status HUD chip, 1-click copyable email (`samaranand9798@gmail.com`) and phone (`+91-9798169650`), education details, platform badges, and an animated **futuristic buffer download resume button**.
-- **Futuristic Top Header Navbar**: Sleek glass tabs with active energy buffer indicator switching seamlessly between **About**, **Resume**, **Projects**, **Certifications**, and **Contact**.
-- **Interactive Telemetry Sandbox**: Live interactive terminal simulation running system diagnostics for MedQueue AI clinical intake and VibeCode WebContainers execution.
-- **What I'm Doing (Service Grid)**: 4 core focus areas: *Autonomous Multi-Agent Workflows (CartPilot AI)*, *Clinical Triage & Real-Time AI (MedQueue AI)*, *Browser AI WebIDEs (VibeCode)*, and *Voice-Driven NLP Platforms (Nexus Cart)*.
-- **Proof of Work & CP Highlights**: Dedicated cards for **LeetCode** (`Sam9798`), **Codeforces** (`Samar__009`), **AlgoUniversity Hall of Fame** (selected from 60,000+ applicants), and **VIT Bhopal CGPA**.
-- **Career & Education Timeline**: Interactive vertical timelines for **Ethnus** (MERN Stack Intern) and **ServiceNow** (Virtual Internship Program), alongside technical skills progress matrix.
-- **Filterable Projects Showcase**: Category tabs (*All*, *Multi-Agent & Autonomous AI*, *Real-Time & Clinical AI*, *AI & WebContainers*, *Voice & NLP*, *Full Stack & Microservices*) with project cards and architectural detail modals.
-- **Certifications & Leadership**: Verified credentials gallery for GSSoC Open Source Contributor, AlgoUniversity Hall of Fame, Microsoft Azure DP-900, Ethnus MERN, and Michigan ML.
+- **Floating Frosted Island Navigation Dock**: Centered glass pill navbar with active section scroll-spy indicator tracking *Home*, *Projects*, *Experience*, *Skills*, *Spotlight*, and *Contact*, paired with a high-visibility animated **PDF Resume Download** CTA.
+- **Editorial Hero & Flagship Architecture Mesh**: Dynamic status beacon (*Available for Roles • 2027 Grad*), verified avatar with glowing aura, copyable email chip, and interactive 4-node architecture switcher (CartPilot AI, MedQueue AI, VibeCode, Nexus Cart).
+- **Filterable Projects Showcase**: Category pills (*All*, *Multi-Agent & Autonomous AI*, *Real-Time & Clinical AI*, *AI & WebContainers*, *Voice & NLP*, *Full Stack & Microservices*) with live metric HUDs, tech tags, and deep-dive system architecture modals.
+- **Career & Education Bento**: Timeline covering **Ethnus** (MERN Stack Intern, 25% query optimization) and **ServiceNow** (Virtual Internship, Agentic AI), alongside academic credentials from **VIT Bhopal University** (CGPA: 8.69 / 10.00).
+- **Technical Capabilities Matrix**: Grouped bento grid with interactive proficiency meters across AI & Multi-Agent Systems, Web & Real-Time Engineering, Languages & Core CS, and Databases & Cloud DevOps.
+- **Spotlight & Distinctions**: Highlight cards for **Codeforces Specialist** (Max Rating: **1421**), **LeetCode** (**300+ Problems Solved**), **AlgoUniversity Hall of Fame** (selected from 60,000+ applicants), and **5+ Hackathons | 2× Adobe Hackathon**.
+- **Verified Credentials**: Verified certificates gallery for GSSoC Campus Ambassador, Microsoft Azure DP-900, Ethnus MERN, and Michigan Applied ML.
+- **Direct Communication Hub**: 1-click clipboard copy for email (`samaranand9798@gmail.com`) and phone (`+91-9798169650`), verified location chip, and direct message transmission form.
 
 ---
 
@@ -59,9 +59,9 @@ Engineered with dark onyx glassmorphism aesthetics, warm gold accents (`#ffdb70`
 | Category | Technologies |
 | --- | --- |
 | **Framework** | Next.js 15 (App Router), React 19, TypeScript |
-| **Real-Time & Telemetry** | Socket.io, WebSockets, ACID Transaction Locks |
-| **Styling** | Tailwind CSS, Custom vCard Dark Glassmorphism, Google Fonts (`Manrope`) |
-| **Animations & Effects** | Framer Motion, Futuristic Energy Buffer Sweeps, Glowing Particles Canvas |
+| **Real-Time & Telemetry** | Socket.io, WebSockets, ACID Transaction Locks, Server-Sent Events (SSE) |
+| **Styling** | Tailwind CSS, Custom Dark Glassmorphism, Google Fonts (`Manrope`) |
+| **Animations & Effects** | Framer Motion, Floating Island Dock, Glowing Particles Canvas |
 | **Deployment** | Vercel (Automated CI/CD Deployments) |
 
 ---
@@ -69,23 +69,23 @@ Engineered with dark onyx glassmorphism aesthetics, warm gold accents (`#ffdb70`
 ## 💻 Featured Projects
 
 ### 1. 🛒 [CartPilot AI — Autonomous Multi-Agent E-Commerce Grocery Workforce](https://github.com/Samar-111/CartPilot-AI)
-- **Tech Stack**: LangGraph.js, Next.js 14, Node.js, Express, TypeScript, MongoDB, Server-Sent Events (SSE), Zod, Gemini API.
-- **Key Architecture**: 5-layer autonomous agent workforce coordinating shopping planning, product research, recommendations, cart building, and deterministic budget verification with automated replanning loops, human-in-the-loop checkpoints, and real-time SSE streaming.
+- **Tech Stack**: LangGraph.js, Next.js 14, Node.js, Express, TypeScript, MongoDB Atlas, Server-Sent Events (SSE), Zod, Gemini API.
+- **Key Architecture**: 5-layer autonomous agent workforce coordinating shopping planning, product research, recommendations, cart building, and deterministic budget verification across 20 Indian dark stores with automated replanning loops, human-in-the-loop checkpoints, and real-time SSE streaming.
 
 ### 2. 🏥 [MedQueue AI — Real-Time Triage & Priority Queue Platform](https://github.com/Samar-111/MedQueue-AI)
 - **Tech Stack**: React 18, Node.js, Express, Socket.io, Gemini API, Zod, MongoDB, WebSockets.
-- **Key Architecture**: Automates clinical intake and triage queueing with Gemini-powered ESI 1–5 classification, Zod schema parsing, zero-downtime rule fallback, and ACID transaction locks allowing high-risk emergency patients to jump queue ranks in real time across concurrent dashboards.
+- **Key Architecture**: Automates clinical intake and triage queueing with Gemini-powered ESI 1–4 classification, Zod schema parsing, zero-downtime rule fallback, and ACID transaction locks allowing high-priority emergency patients to jump queue ranks in real time across 3 concurrent dashboards.
 
 ### 3. 🚀 [VibeCode — AI-Powered Web IDE](https://github.com/Samar-111/VibeCode)
-- **Tech Stack**: Next.js 15, TypeScript, WebContainers, Monaco Editor, Gemini API, Ollama, Prisma, MongoDB.
-- **Key Architecture**: Browser-based sandbox code compilation & execution across 6+ frameworks (React, Next.js, Express, Hono, Vue, Angular) with a 45% reduction in code completion latency via dual-mode Gemini and local Ollama fallback.
+- **Tech Stack**: Next.js 15, TypeScript, WebContainers, Monaco Editor, Gemini API, Ollama, Prisma, MongoDB, xterm.js.
+- **Key Architecture**: Browser-based sandbox code compilation & execution across 6 frameworks (React, Next.js, Express, Hono, Vue, Angular) with a 45% reduction in code completion latency via dual-mode Gemini and local Ollama fallback.
 
 ### 4. 🎙️ [Nexus Cart — Voice-Powered Shopping Assistant](https://github.com/Samar-111/voice-shopping-assistant)
-- **Tech Stack**: React, Node.js, Express, MongoDB, Gemini API, Web Speech API, NLP.
+- **Tech Stack**: React, Node.js, Express, MongoDB Atlas, Gemini API, Web Speech API, NLP.
 - **Key Architecture**: Low-latency (<250ms) speech-to-text conversion with 94% NLP command parsing accuracy, MongoDB Atlas upsert query optimizations (30% overhead cut), and automated inventory restock scheduling.
 
 ### 5. 💼 [Full Stack Job Portal](https://github.com/Samar-111/job-portal)
-- **Tech Stack**: React, Node.js, Express, MongoDB, Remotive API, JWT, bcrypt.
+- **Tech Stack**: React, Node.js, Express, MongoDB, Remotive API, JWT, bcrypt, Tailwind CSS.
 - **Key Architecture**: Dynamically indexes 1,000+ live remote job listings with debounced search reducing API fetch calls by 40%.
 
 ### 6. 🤖 [Hyperion AI — Database Insights Engine](https://github.com/Samar-111/AI-database-assistant)
@@ -99,21 +99,22 @@ Engineered with dark onyx glassmorphism aesthetics, warm gold accents (`#ffdb70`
 ```text
 samar-portfolio/
 ├── app/
-│   ├── globals.css              # Custom vCard styling, futuristic buffer animations, Manrope font
+│   ├── globals.css              # Custom glassmorphism, floating dock styles, Manrope font
 │   ├── layout.tsx               # Root layout with SEO metadata & Google Manrope font
-│   └── page.tsx                 # Main layout assembling Sidebar & MainContent
+│   └── page.tsx                 # Full-page fluid editorial flow assembling all sections
 ├── components/
-│   ├── Sidebar.tsx              # vCard Profile Sidebar with avatar, contact info & futuristic resume buffer button
-│   ├── MainContent.tsx          # Main container with top floating glass navbar & Projects header
-│   ├── AboutSection.tsx         # Bio, telemetry widget, "What I'm Doing" & CP metrics
-│   ├── ResumeSection.tsx        # Work/Education timelines & skill progress matrix
-│   ├── PortfolioSection.tsx     # Filterable project grid with MedQueue AI & modal detail views
-│   ├── CertificationsSection.tsx# GSSoC Leadership & verified badges gallery
-│   ├── ContactSection.tsx       # Message form & quick contact copy controls
-│   └── BackgroundCanvas.tsx     # Futuristic gold particle web canvas
+│   ├── Navbar.tsx               # Floating frosted glass island navigation dock with scroll-spy
+│   ├── HeroSection.tsx          # Status beacon, editorial bio, avatar & Flagship Systems Mesh
+│   ├── PortfolioSection.tsx     # Filterable project showcase & architectural detail modal
+│   ├── ExperienceSection.tsx    # Ethnus & ServiceNow experience timeline + VIT Bhopal education
+│   ├── SkillsSection.tsx        # 4-domain technical capability matrix with progress gauges
+│   ├── SpotlightSection.tsx     # Codeforces Specialist, LeetCode 300+, AlgoUniversity & badges
+│   ├── ContactSection.tsx       # 1-click clipboard controls, social grid & dispatch form
+│   ├── Footer.tsx               # Minimalist footer with status indicator & back-to-top button
+│   └── BackgroundCanvas.tsx     # Interactive golden star & particle web canvas
 ├── public/
 │   ├── avatar.jpg               # Profile headshot image
-│   └── resume.pdf               # Latest updated PDF resume
+│   └── resume.pdf               # Latest updated PDF resume (8.69 CGPA)
 ├── package.json
 ├── tailwind.config.ts
 └── next.config.mjs
@@ -136,7 +137,7 @@ samar-portfolio/
 
 3. **Run the development server**:
    ```bash
-   npx next dev
+   npm run dev
    ```
 
 4. **Open in browser**:

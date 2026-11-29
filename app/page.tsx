@@ -1,24 +1,32 @@
 import BackgroundCanvas from '@/components/BackgroundCanvas';
-import Sidebar from '@/components/Sidebar';
-import MainContent from '@/components/MainContent';
+import Navbar from '@/components/Navbar';
+import HeroSection from '@/components/HeroSection';
+import PortfolioSection from '@/components/PortfolioSection';
+import ExperienceSection from '@/components/ExperienceSection';
+import SkillsSection from '@/components/SkillsSection';
+import SpotlightSection from '@/components/SpotlightSection';
+import ContactSection from '@/components/ContactSection';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#050811] text-white selection:bg-cyan-400 selection:text-slate-950 overflow-hidden py-8 sm:py-12">
+    <main className="relative min-h-screen bg-[#050507] text-white selection:bg-[#ffdb70]/20 selection:text-white overflow-hidden">
+      {/* Background Interactive Canvas & Grid Pattern */}
       <BackgroundCanvas />
+      <div className="fixed inset-0 bg-dot-pattern opacity-40 pointer-events-none z-0" />
 
-      <div className="fixed inset-0 bg-grid-pattern opacity-30 pointer-events-none z-0" />
+      {/* Floating Island Navigation Dock */}
+      <Navbar />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-4 sticky top-8">
-            <Sidebar />
-          </div>
-
-          <div className="lg:col-span-8">
-            <MainContent />
-          </div>
-        </div>
+      {/* Main Page Flow */}
+      <div className="relative z-10">
+        <HeroSection />
+        <PortfolioSection />
+        <ExperienceSection />
+        <SkillsSection />
+        <SpotlightSection />
+        <ContactSection />
+        <Footer />
       </div>
     </main>
   );
