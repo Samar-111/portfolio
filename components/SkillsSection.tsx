@@ -1,7 +1,22 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Brain,
+  Globe,
+  Code2,
+  Cloud,
+  Cpu,
+  Sparkles,
+  Terminal,
+  Database,
+  Layers,
+  Server,
+  Workflow,
+  CheckCircle2,
+} from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 interface SkillItem {
   name: string;
@@ -12,29 +27,24 @@ interface SkillItem {
 
 interface SkillCategory {
   id: string;
-  num: string;
   title: string;
-  shortDesc: string;
   subtitle: string;
-  dockBg: string;
+  icon: any;
   skills: SkillItem[];
 }
 
 const skillCategories: SkillCategory[] = [
   {
     id: 'ai-agents',
-    num: '01',
     title: 'AI & Multi-Agent Systems',
-    shortDesc: 'Autonomous LangGraph pipelines, LLM reasoning, RAG & deterministic validation.',
     subtitle: 'Autonomous workflows, LLMs & deterministic safety',
-    dockBg: 'bg-[#0e0e0e] text-white',
+    icon: Brain,
     skills: [
       {
         name: 'LangGraph.js & Multi-Agent Workflows',
         level: '95%',
         tag: 'Primary Core',
-        details:
-          'StateGraph coordination, self-healing replanning loops, human-in-the-loop checkpoints',
+        details: 'StateGraph coordination, self-healing replanning loops, human-in-the-loop checkpoints',
       },
       {
         name: 'Google Gemini API & LLMs',
@@ -70,11 +80,9 @@ const skillCategories: SkillCategory[] = [
   },
   {
     id: 'web-realtime',
-    num: '02',
-    title: 'Web & Real-Time',
-    shortDesc: 'Next.js 15 App Router, Socket.io WebSockets, SSE streams & REST services.',
+    title: 'Web & Real-Time Engineering',
     subtitle: 'Low-latency distributed communications & full-stack apps',
-    dockBg: 'bg-[#ece9e3] text-[#0e0e0e]',
+    icon: Globe,
     skills: [
       {
         name: 'React.js & Next.js 15 (App Router)',
@@ -104,17 +112,15 @@ const skillCategories: SkillCategory[] = [
         name: 'Tailwind CSS & Material UI',
         level: '94%',
         tag: 'Styling',
-        details: 'Editorial typography, responsive utility architecture, bespoke tokens',
+        details: 'Dark glassmorphism, responsive utility architecture, bespoke tokens',
       },
     ],
   },
   {
     id: 'languages-cs',
-    num: '03',
-    title: 'Languages & Core CS',
-    shortDesc: 'C++ STL, TypeScript, Python, Java & algorithmic problem solving (300+ DSA).',
+    title: 'Languages & Core Computer Science',
     subtitle: 'Algorithmic problem-solving & systems foundations',
-    dockBg: 'bg-[#0e0e0e] text-white',
+    icon: Code2,
     skills: [
       {
         name: 'C++',
@@ -150,11 +156,9 @@ const skillCategories: SkillCategory[] = [
   },
   {
     id: 'cloud-db',
-    num: '04',
-    title: 'Databases & Cloud',
-    shortDesc: 'MongoDB ACID locks, PostgreSQL, Prisma ORM, Docker & Azure DP-900.',
+    title: 'Databases, Cloud & DevOps',
     subtitle: 'Scalable persistent data & automated continuous deployment',
-    dockBg: 'bg-[#ece9e3] text-[#0e0e0e]',
+    icon: Cloud,
     skills: [
       {
         name: 'MongoDB & PostgreSQL',
@@ -191,161 +195,118 @@ const skillCategories: SkillCategory[] = [
 ];
 
 export default function SkillsSection() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const activeCategory = skillCategories[activeIdx];
+  const [activeTab, setActiveTab] = useState<string>('all');
+
+  const displayedCategories =
+    activeTab === 'all'
+      ? skillCategories
+      : skillCategories.filter((cat) => cat.id === activeTab);
 
   return (
-    <section id="skills" className="py-[var(--sec)] relative">
-      <div className="ref-wrap">
-        {/* Section Header (.shead) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
-          <h2 className="ref-h2 text-[#0e0e0e]">Four things I do well</h2>
+    <section id="skills" className="py-24 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <ScrollReveal direction="up" delay={0.1}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="space-y-3">
+              <div className="section-tag">
+                <Cpu className="w-3.5 h-3.5 text-[#ffdb70]" />
+                <span>Technical Capabilities</span>
+              </div>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+                Skills & <span className="text-gold-gradient">Expertise</span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl leading-relaxed">
+                Curated capabilities across agent orchestration, full-stack systems, algorithmic rigor, and database optimizations.
+              </p>
+            </div>
 
-          <div className="md:text-right space-y-2 max-w-md">
-            <p className="text-[14.5px] text-[#2a2927] leading-relaxed">
-              Full-stack craft across multi-agent orchestration, real-time web architecture,
-              algorithmic rigor, and cloud data layers.
-            </p>
-            <a href="#experience" className="ref-ul text-[13.5px] font-medium text-[#0e0e0e]">
-              Experience &amp; toolkit
-            </a>
-          </div>
-        </div>
-
-        {/* 2-Column Interactive Rows + Sticky Preview Dock (.ix-wrap) */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(320px,36%)] gap-8 lg:gap-10 items-start">
-          {/* Left Interactive List with Sliding Dark Highlight */}
-          <div className="border-t-[1.5px] border-[#0e0e0e] relative">
-            {skillCategories.map((cat, idx) => {
-              const isActive = idx === activeIdx;
-              return (
-                <div
-                  key={cat.id}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  onClick={() => setActiveIdx(idx)}
-                  className={`ix-r cursor-pointer py-6 sm:py-7 px-3 sm:px-5 rounded-[12px] transition-colors duration-300 ${
-                    isActive
-                      ? 'bg-[#0e0e0e] text-white is-active'
-                      : 'text-[#0e0e0e] hover:bg-[#0e0e0e] hover:text-white'
+            {/* Category Filter Tabs */}
+            <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-[#101216] border border-white/10 overflow-x-auto scrollbar-none">
+              <button
+                onClick={() => setActiveTab('all')}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all ${
+                  activeTab === 'all'
+                    ? 'bg-[#ffdb70] text-[#0c0d10] font-bold shadow-md'
+                    : 'text-[#9ba1a5] hover:text-white'
+                }`}
+              >
+                All Domains
+              </button>
+              {skillCategories.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => setActiveTab(c.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium whitespace-nowrap transition-all ${
+                    activeTab === c.id
+                      ? 'bg-[#ffdb70] text-[#0c0d10] font-bold shadow-md'
+                      : 'text-[#9ba1a5] hover:text-white'
                   }`}
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-[52px_1fr_auto] items-center gap-4">
-                    <span
-                      className={`ref-mono text-[12px] ${
-                        isActive ? 'text-white/60' : 'text-[#6e6a63]'
-                      }`}
-                    >
-                      {cat.num}
-                    </span>
-
-                    <div className="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-2 md:gap-6 items-center">
-                      <h3 className="text-[clamp(1.8rem,1rem+2.2vw,3.4rem)] font-[620] tracking-[-0.055em] leading-[0.95] transition-transform duration-300">
-                        {cat.title}
-                      </h3>
-                      <p
-                        className={`text-[13.5px] leading-snug ${
-                          isActive ? 'text-white/75' : 'text-[#6e6a63]'
-                        }`}
-                      >
-                        {cat.shortDesc}
-                      </p>
-                    </div>
-
-                    <span
-                      className={`hidden sm:grid w-9 h-9 rounded-full place-items-center transition-colors shrink-0 ${
-                        isActive
-                          ? 'bg-[#ff4d1f] text-white'
-                          : 'bg-black/5 text-[#0e0e0e]'
-                      }`}
-                      aria-hidden="true"
-                    >
-                      <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
-
-                  {/* Mobile Inline Expandable Skills Breakdown */}
-                  {isActive && (
-                    <div className="lg:hidden mt-5 pt-4 border-t border-white/15 space-y-2.5">
-                      {cat.skills.map((s) => (
-                        <div
-                          key={s.name}
-                          className="p-3 rounded-[10px] bg-white/5 border border-white/10"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[13px] font-semibold text-white">{s.name}</span>
-                            <span className="ref-mono text-[11px] text-[#ff4d1f] font-semibold">
-                              {s.level}
-                            </span>
-                          </div>
-                          <p className="text-[12px] text-white/70 mt-1">{s.details}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Right Sticky Preview Dock (.dock) on Desktop */}
-          <div className="hidden lg:block sticky top-[104px]">
-            <div
-              key={activeCategory.id}
-              className={`dock-anim rounded-[20px] p-6 border border-black/10 min-h-[500px] flex flex-col justify-between gap-5 shadow-[0_18px_50px_rgba(14,14,14,0.08)] ${activeCategory.dockBg}`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full bg-white text-[#0e0e0e] ref-mono text-[11px] font-medium shadow-sm">
-                  {activeCategory.num} / 04
-                </span>
-                <span className="ref-mono text-[11px] opacity-70 uppercase">
-                  {activeCategory.skills.length} Verified Capabilities
-                </span>
-              </div>
-
-              <div>
-                <h4 className="text-[22px] font-semibold tracking-[-0.03em] leading-tight">
-                  {activeCategory.title}
-                </h4>
-                <p className="text-[12.5px] opacity-70 mt-1">{activeCategory.subtitle}</p>
-              </div>
-
-              {/* Full Skill Breakdown Preserved */}
-              <div className="space-y-2.5 my-auto">
-                {activeCategory.skills.map((skill) => {
-                  const isDarkDock = activeCategory.dockBg.includes('bg-[#0e0e0e]');
-                  return (
-                    <div
-                      key={skill.name}
-                      className={`p-3 rounded-[12px] border ${
-                        isDarkDock
-                          ? 'bg-white/[0.04] border-white/10'
-                          : 'bg-white border-black/10'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[13px] font-semibold tracking-tight">
-                          {skill.name}
-                        </span>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span
-                            className={`ref-mono text-[10px] px-2 py-0.5 rounded-full ${
-                              isDarkDock ? 'bg-white/10 text-white/80' : 'bg-[#f4f2ee] text-[#6e6a63]'
-                            }`}
-                          >
-                            {skill.tag}
-                          </span>
-                          <span className="ref-mono text-[11.5px] font-semibold text-[#ff4d1f]">
-                            {skill.level}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-[11.5px] opacity-75 mt-1 leading-snug">{skill.details}</p>
-                    </div>
-                  );
-                })}
-              </div>
+                  {c.title.split(' ')[0]}
+                </button>
+              ))}
             </div>
           </div>
+        </ScrollReveal>
+
+        {/* Editorial Typographic Bento Matrix with Scroll-Driven Popups */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {displayedCategories.map((cat, idx) => {
+            const Icon = cat.icon;
+            return (
+              <ScrollReveal
+                key={cat.id}
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                distance={30}
+                delay={0.1 + idx * 0.08}
+              >
+                <div className="glass-card rounded-[32px] p-6 sm:p-8 border border-white/10 group hover:border-[#ffdb70]/50 hover:shadow-[0_20px_50px_-15px_rgba(255,219,112,0.15)] transition-all duration-300">
+                  {/* Category Header */}
+                  <div className="flex items-center gap-3.5 pb-5 mb-6 border-b border-white/5">
+                    <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-[#ffdb70] group-hover:scale-110 transition-transform">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-white group-hover:text-[#ffdb70] transition-colors">
+                        {cat.title}
+                      </h3>
+                      <p className="text-xs font-mono text-[#71717a]">
+                        {cat.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Typographic Skills List */}
+                  <div className="space-y-4">
+                    {cat.skills.map((skill) => (
+                      <div
+                        key={skill.name}
+                        className="p-3.5 rounded-2xl bg-[#0d0f13] border border-white/5 hover:border-white/20 hover:scale-[1.01] transition-all group/item"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                          <span className="text-sm font-bold text-white group-hover/item:text-[#ffdb70] transition-colors">
+                            {skill.name}
+                          </span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-[#9ba1a5]">
+                              {skill.tag}
+                            </span>
+                            <span className="text-xs font-mono font-bold text-[#ffdb70]">
+                              {skill.level}
+                            </span>
+                          </div>
+                        </div>
+                        <p className="text-xs text-[#a1a1aa] leading-relaxed">
+                          {skill.details}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>

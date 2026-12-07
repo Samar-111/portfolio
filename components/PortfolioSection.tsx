@@ -3,14 +3,23 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowRight,
-  CheckCircle2,
-  ExternalLink,
   Github,
+  ExternalLink,
+  Eye,
   X,
+  CheckCircle2,
+  Activity,
+  Zap,
+  Layers,
+  ArrowUpRight,
+  Terminal,
+  Bot,
+  Cpu,
+  Radio,
+  Sparkles,
+  ChevronDown,
 } from 'lucide-react';
-import SlideArrowButton from './SlideArrowButton';
-import ScrollHighlightText from './ScrollHighlightText';
+import ScrollReveal from './ScrollReveal';
 
 export interface Project {
   id: string;
@@ -28,16 +37,11 @@ export interface Project {
   tech: string[];
   githubUrl: string;
   metrics: { label: string; value: string }[];
-  featuredStat: string;
-  featuredCaption: string;
-  cardTheme: 'white' | 'dark' | 'sand';
   visualMock: {
     header: string;
     status: string;
     tags: string[];
     details: string;
-    canvasBg: string;
-    highlightLine: string;
   };
 }
 
@@ -56,24 +60,27 @@ export const projectsData: Project[] = [
       'Connected multi-city fulfillment across 20 Indian dark stores by querying real-time MongoDB catalog stock and localized pricing based on delivery pincodes, with resilient multi-tier query fallbacks.',
       'Streamed real-time agent execution events to the frontend via Server-Sent Events (SSE), providing a live workflow timeline and an interactive proposal approval checkpoint before cart transfer.',
     ],
-    tech: ['LangGraph', 'Next.js 14', 'TypeScript', 'MongoDB Atlas', 'SSE', 'Gemini API'],
+    tech: [
+      'LangGraph',
+      'Next.js 14',
+      'TypeScript',
+      'Express.js',
+      'MongoDB Atlas',
+      'SSE',
+      'Zod',
+      'Gemini API',
+    ],
     githubUrl: 'https://github.com/Samar-111/CartPilot-AI',
     metrics: [
       { label: 'Dark Stores', value: '20 Cities' },
       { label: 'Workforce', value: '5 Agents' },
       { label: 'Replanning', value: 'Self-Healing' },
     ],
-    featuredStat: '5',
-    featuredCaption: 'autonomous LangGraph agents across 20 dark stores',
-    cardTheme: 'white',
     visualMock: {
       header: 'LANGGRAPH MULTI-AGENT STATEGRAPH',
       status: 'LIVE SSE STREAMING',
       tags: ['Planner', 'Researcher', 'Recommender', 'Cart Manager', 'Validator'],
-      details:
-        'Deterministic integer paise calculation · Automated replanning loops (max 3 retries)',
-      canvasBg: 'bg-gradient-to-br from-[#064e44] via-[#065f52] to-[#022c26]',
-      highlightLine: 'Assemble budget-capped carts across 20 Indian dark stores.',
+      details: 'Deterministic integer paise calculation • Automated replanning loops (max 3 retries)',
     },
   },
   {
@@ -83,30 +90,34 @@ export const projectsData: Project[] = [
     subtitle: 'Real-Time Clinical Triage & Priority Queue Platform',
     category: 'Real-Time & Clinical AI',
     description:
-      'Designed a real-time clinical intake platform using React, Node.js, Express, Socket.io, and MongoDB to manage patient intake, triage, and queue prioritization across 3 concurrent dashboards.',
+      'Designed a real-time clinical intake platform using React, Node.js, Express, Socket.io, and MongoDB to manage patient intake, triage, and queue prioritization across 3 dashboards.',
     fullDetails: [
       'Designed a real-time clinical intake platform using React, Node.js, Express, Socket.io, and MongoDB to manage patient intake, triage, and queue prioritization across 3 dashboards.',
       'Established a local rule-based fallback engine that maintains triage functionality when external AI APIs encounter HTTP 429 rate limits or network failures.',
       'Automated real-time queue prioritization using MongoDB transactions, allowing higher-priority ESI 1–4 patients to automatically move ahead in the queue.',
       'Connected Nurse Station, Doctor Workbench, and ER Lobby dashboards through bi-directional Socket.io communication, with the frontend deployed on Vercel and backend on Render.',
     ],
-    tech: ['React 18', 'Node.js', 'Express.js', 'Socket.io', 'MongoDB', 'ACID Locks'],
+    tech: [
+      'React 18',
+      'Node.js',
+      'Express.js',
+      'Socket.io',
+      'Zod',
+      'MongoDB',
+      'ACID Locks',
+      'WebSockets',
+    ],
     githubUrl: 'https://github.com/Samar-111/MedQueue-AI',
     metrics: [
       { label: 'Triage Tiers', value: 'ESI 1-4' },
       { label: 'Dashboards', value: '3 Workbenches' },
       { label: 'Safety Engine', value: 'ACID Locks' },
     ],
-    featuredStat: '3',
-    featuredCaption: 'live Socket.io clinical workbenches with ACID priority locks',
-    cardTheme: 'dark',
     visualMock: {
       header: 'CLINICAL INTAKE TELEMETRY HUD',
       status: 'REAL-TIME WEBSOCKETS',
       tags: ['Nurse Station', 'Doctor Workbench', 'ER Lobby Board'],
-      details: 'Emergency Severity Index (ESI 1–4) · Zero-downtime HTTP 429 local rule fallback',
-      canvasBg: 'bg-gradient-to-br from-[#1f1210] via-[#4a1c12] to-[#ff4d1f]/40',
-      highlightLine: 'Deterministic ER triage & real-time queue reprioritization.',
+      details: 'Emergency Severity Index classification • Zero-downtime local fallback engine',
     },
   },
   {
@@ -123,23 +134,28 @@ export const projectsData: Project[] = [
       'Configured Google and GitHub OAuth authentication using NextAuth v5 and persisted user workspaces and project data with Prisma and MongoDB.',
       'Created an interactive terminal and file explorer using xterm.js and WebContainers, supporting browser-based file creation, editing, and project execution without local setup.',
     ],
-    tech: ['Next.js 15', 'TypeScript', 'WebContainers', 'Monaco Editor', 'Prisma', 'xterm.js'],
+    tech: [
+      'Next.js 15',
+      'TypeScript',
+      'WebContainers',
+      'Monaco Editor',
+      'Prisma',
+      'MongoDB',
+      'Gemini API',
+      'Ollama',
+      'xterm.js',
+    ],
     githubUrl: 'https://github.com/Samar-111/VibeCode',
     metrics: [
       { label: 'Frameworks', value: '6 Supported' },
       { label: 'Sandbox', value: 'WebContainers' },
       { label: 'Compilation', value: 'In-Browser' },
     ],
-    featuredStat: '6',
-    featuredCaption: 'full frameworks executing live inside the browser',
-    cardTheme: 'white',
     visualMock: {
       header: 'WEBCONTAINERS SANDBOX RUNTIME',
       status: 'SUB-SECOND COMPILATION',
       tags: ['React', 'Next.js', 'Express', 'Hono', 'Vue', 'Angular'],
-      details: 'xterm.js interactive terminal · Dual-mode Gemini + local Ollama completion',
-      canvasBg: 'bg-gradient-to-br from-[#0f172a] via-[#162844] to-[#0284c7]/40',
-      highlightLine: 'Run Node & frontend sandboxes natively with zero local setup.',
+      details: 'xterm.js interactive terminal • Dual-mode Gemini 2.5 Flash + Ollama code completion',
     },
   },
   {
@@ -155,29 +171,33 @@ export const projectsData: Project[] = [
       'Optimized MongoDB Atlas data operations using Mongoose upsert logic, improving database query efficiency while preventing duplicate shopping records.',
       'Orchestrated an automated inventory restock scheduling engine covering 35+ products, deploying exponential backoff handlers for 99.9% API integration uptime.',
     ],
-    tech: ['React', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Web Speech API', 'Gemini API'],
+    tech: [
+      'React',
+      'Node.js',
+      'Express.js',
+      'MongoDB Atlas',
+      'Gemini API',
+      'Web Speech API',
+      'NLP',
+      'Mongoose',
+    ],
     githubUrl: 'https://github.com/Samar-111/voice-shopping-assistant',
     metrics: [
       { label: 'Voice Latency', value: '< 250ms' },
       { label: 'NLP Precision', value: '94%' },
       { label: 'API Uptime', value: '99.9%' },
     ],
-    featuredStat: '<250ms',
-    featuredCaption: 'speech-to-intent command classification · 94% precision',
-    cardTheme: 'sand',
     visualMock: {
       header: 'SPEECH NLP COMMAND PIPELINE',
-      status: '94% NLP PRECISION',
+      status: '< 250MS VOICE LATENCY',
       tags: ['Web Speech API', 'Gemini NLP', 'Mongoose Upserts'],
-      details: 'Automated inventory restock scheduling across 35+ products · 99.9% uptime',
-      canvasBg: 'bg-gradient-to-br from-[#1f162b] via-[#2e1e42] to-[#7c3aed]/35',
-      highlightLine: 'Hands-free voice shopping with instant semantic command parsing.',
+      details: 'Automated inventory restock scheduling engine covering 35+ products',
     },
   },
   {
     id: 'job-portal',
     index: '05',
-    title: 'Job Portal',
+    title: 'Full Stack Job Portal',
     subtitle: 'Remote Job Aggregator & Microservices Search',
     category: 'Full Stack & Microservices',
     description:
@@ -187,29 +207,33 @@ export const projectsData: Project[] = [
       'Conceptualized a responsive glassmorphism client dashboard with debounced search input, reducing API fetch calls by 40% and boosting rendering performance.',
       'Decoupled and deployed microservice components, hosting the React client on Vercel and the Express API server on Render with 99.8% availability.',
     ],
-    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Remotive API', 'JWT'],
+    tech: [
+      'React',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Remotive API',
+      'JWT',
+      'bcrypt',
+      'Tailwind CSS',
+    ],
     githubUrl: 'https://github.com/Samar-111/job-portal',
     metrics: [
       { label: 'Jobs Indexed', value: '1,000+' },
       { label: 'Fetch Saved', value: '40%' },
       { label: 'Availability', value: '99.8%' },
     ],
-    featuredStat: '1,000+',
-    featuredCaption: 'live remote jobs indexed with 40% fewer API fetches',
-    cardTheme: 'white',
     visualMock: {
       header: 'REMOTIVE API INGESTION PIPELINE',
       status: '99.8% AVAILABILITY',
       tags: ['1,000+ Jobs', 'JWT Auth', 'Debounced Search'],
-      details: 'Decoupled React + Express microservices deployed on Vercel & Render',
-      canvasBg: 'bg-gradient-to-br from-[#141e18] via-[#1c3326] to-[#10b981]/30',
-      highlightLine: 'High-throughput remote listings with debounced real-time search.',
+      details: 'Decoupled microservice architecture deployed across Vercel & Render',
     },
   },
   {
     id: 'hyperion-ai',
     index: '06',
-    title: 'Hyperion AI',
+    title: 'Hyperion AI — DB Engine',
     subtitle: 'Natural Language to SQL Database Assistant',
     category: 'Real-Time & Clinical AI',
     description:
@@ -219,23 +243,18 @@ export const projectsData: Project[] = [
       'Supports complex joins, group aggregations, and subqueries with automated schema validation and execution safety guards.',
       'Renders instant interactive data tables and query performance insights.',
     ],
-    tech: ['React', 'Python', 'FastAPI', 'SQLite', 'OpenAI API', 'Tailwind CSS'],
+    tech: ['React', 'Python', 'FastAPI', 'SQLite', 'OpenAI API', 'LLM', 'Tailwind CSS'],
     githubUrl: 'https://github.com/Samar-111/AI-database-assistant',
     metrics: [
       { label: 'Query Gen', value: 'Instant' },
       { label: 'Database', value: 'SQLite' },
       { label: 'UI Stack', value: 'React' },
     ],
-    featuredStat: 'SQL',
-    featuredCaption: 'natural language compiled to safe relational queries',
-    cardTheme: 'white',
     visualMock: {
       header: 'NATURAL LANGUAGE TO SQL COMPILER',
       status: 'INSTANT GENERATION',
       tags: ['FastAPI', 'SQLite', 'Schema Validation'],
-      details: 'Automated join detection and read-safe SQL execution guards',
-      canvasBg: 'bg-gradient-to-br from-[#191817] via-[#2c251f] to-[#d97706]/30',
-      highlightLine: 'Query relational tables through conversational intent.',
+      details: 'Automated table join detection and execution safety guards',
     },
   },
 ];
@@ -259,278 +278,265 @@ export default function PortfolioSection() {
       : projectsData.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="projects" className="py-[var(--sec)] relative">
-      <div className="ref-wrap">
-        {/* Section Header (.shead) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
-          <h2 className="ref-h2 text-[#0e0e0e] flex items-start gap-2">
-            <span>Selected work</span>
-            <sup className="ref-mono text-[13px] text-[#6e6a63] font-normal mt-2">
-              ({String(filteredProjects.length).padStart(2, '0')})
-            </sup>
-          </h2>
+    <section id="projects" className="py-24 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <ScrollReveal direction="up" delay={0.1}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="space-y-3">
+              <div className="section-tag">
+                <Zap className="w-3.5 h-3.5 text-[#ffdb70]" />
+                <span>Selected Works</span>
+              </div>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+                Featured <span className="text-gold-gradient">Case Studies</span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl leading-relaxed">
+                Explore deep architectural case studies across multi-agent workforces, emergency clinical queue engines, and in-browser developer runtimes.
+              </p>
+            </div>
 
-          <div className="md:text-right space-y-2 max-w-md">
-            <p className="text-[14.5px] text-[#2a2927] leading-relaxed">
-              Six production-grade architectures across multi-agent AI, clinical systems, and
-              browser sandboxes.
-            </p>
-            <a
-              href="https://github.com/Samar-111"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ref-ul text-[13.5px] font-medium text-[#0e0e0e]"
-            >
-              All GitHub repositories
-            </a>
+            <div className="flex items-center gap-2 text-xs font-mono text-[#9ba1a5]">
+              <Layers className="w-4 h-4 text-[#ffdb70]" />
+              <span>{filteredProjects.length} Architectural Systems</span>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
-        {/* Minimalist Reference-Matched Category Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-8 sm:mb-10 no-scrollbar">
-          {categories.map((cat) => {
-            const isSelected = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`h-[38px] px-4 rounded-full text-[12.5px] font-medium whitespace-nowrap transition-colors ${
-                  isSelected
-                    ? 'bg-[#0e0e0e] text-white'
-                    : 'bg-white border border-black/10 text-[#0e0e0e] hover:border-[#0e0e0e]'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
+        {/* Category Filter Pills (Fluid Dock) */}
+        <ScrollReveal direction="up" delay={0.15}>
+          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-12 scrollbar-none">
+            {categories.map((cat) => {
+              const isSelected = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative px-4 py-2 rounded-full font-mono text-xs whitespace-nowrap transition-all duration-300 ${
+                    isSelected
+                      ? 'text-[#0c0d10] font-bold shadow-[0_0_20px_rgba(255,219,112,0.35)]'
+                      : 'bg-[#121418] border border-white/5 text-[#a1a1aa] hover:text-white hover:border-white/20'
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.div
+                      layoutId="activeCategoryPill"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#ffdb70] to-[#ffc93e]"
+                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
+        </ScrollReveal>
 
-        {/* Sticky Stacking Case Study Cards (.wkc) */}
-        <div className="space-y-6 lg:space-y-8">
-          {filteredProjects.map((project, idx) => {
-            const isDark = project.cardTheme === 'dark';
-            const isSand = project.cardTheme === 'sand';
-            const cardBg = isDark
-              ? 'bg-[#0e0e0e] text-white border-white/15'
-              : isSand
-              ? 'bg-[#ece9e3] text-[#0e0e0e] border-black/10'
-              : 'bg-white text-[#0e0e0e] border-black/10';
-            const muteText = isDark ? 'text-white/60' : 'text-[#6e6a63]';
-            const bodyText = isDark ? 'text-white/80' : 'text-[#2a2927]';
-            const borderColor = isDark ? 'border-white/15' : 'border-black/10';
-            const tagBorder = isDark
-              ? 'border-white/25 text-white/90'
-              : 'border-black/20 text-[#0e0e0e]';
-
-            return (
-              <article
-                key={project.id}
-                className={`wkc wkc-sticky ${cardBg} group`}
-                style={{ zIndex: idx + 1 }}
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] lg:min-h-[min(74svh,700px)]">
-                  {/* Left Column: Editorial Meta, Title, Description, Tags, Metric + CTA */}
-                  <div className="p-6 sm:p-9 lg:p-11 flex flex-col justify-between gap-6 order-2 lg:order-1">
-                    {/* Top Index & Category */}
-                    <div className={`flex items-center justify-between ref-mono text-[12px] ${muteText}`}>
-                      <span>
-                        {project.index} / {String(filteredProjects.length).padStart(2, '0')}
+        {/* Scroll-Driven Popup Project Cards */}
+        <div className="space-y-12">
+          {filteredProjects.map((project, idx) => (
+            <ScrollReveal
+              key={project.id}
+              direction={idx % 2 === 0 ? 'left' : 'right'}
+              distance={35}
+              delay={0.1}
+            >
+              <div className="glass-card rounded-[32px] p-6 sm:p-10 border border-white/10 relative overflow-hidden group hover:border-[#ffdb70]/50 hover:shadow-[0_20px_60px_-15px_rgba(255,219,112,0.18)] transition-all duration-500">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  {/* Left Editorial Content */}
+                  <div className="lg:col-span-7 space-y-5">
+                    <div className="flex items-center gap-3">
+                      <span className="text-3xl sm:text-4xl font-extrabold font-mono text-white/25 group-hover:text-[#ffdb70]/60 transition-colors">
+                        {project.index}
                       </span>
-                      <span>{project.category}</span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#ffdb70] font-semibold">
+                        <Zap className="w-3 h-3 text-[#ffdb70]" />
+                        <span>{project.category}</span>
+                      </span>
                     </div>
 
-                    {/* Title, Subtitle, Description, Pill Tags */}
-                    <div className="space-y-5 my-auto">
-                      <div>
-                        <h3 className="text-[clamp(2.4rem,1rem+3.5vw,4.8rem)] font-[620] leading-[0.9] tracking-[-0.06em]">
-                          {project.title}
-                        </h3>
-                        <p className={`ref-mono text-[12px] mt-2.5 ${muteText}`}>
-                          {project.subtitle}
-                        </p>
-                      </div>
-
-                      <ScrollHighlightText
-                        as="p"
-                        className="text-[14.5px] leading-[1.55] max-w-md"
-                        fromColor={isDark ? '#66635e' : '#a8a29e'}
-                        toColor={isDark ? '#ffffff' : '#0e0e0e'}
-                        start="top 90%"
-                        end="bottom 62%"
-                        segments={[{ text: project.description }]}
-                      />
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {project.tech.map((t) => (
-                          <span
-                            key={t}
-                            className={`px-3 py-1 rounded-full border text-[12px] font-medium ${tagBorder}`}
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                    <div>
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight group-hover:text-[#ffdb70] transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-mono text-[#9ba1a5] mt-1 font-medium">
+                        {project.subtitle}
+                      </p>
                     </div>
 
-                    {/* Bottom Hairline + Orange Stat + Actions */}
-                    <div className={`pt-5 border-t ${borderColor} flex flex-wrap items-end justify-between gap-4`}>
-                      <div>
-                        <div className="text-[36px] sm:text-[42px] font-semibold leading-none tracking-[-0.04em] text-[#ff4d1f]">
-                          {project.featuredStat}
-                        </div>
-                        <div className={`text-[12px] mt-1 max-w-[200px] leading-snug ${muteText}`}>
-                          {project.featuredCaption}
-                        </div>
-                      </div>
+                    <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed">
+                      {project.description}
+                    </p>
 
-                      <div className="flex items-center gap-3">
-                        <SlideArrowButton
-                          label="View case study"
-                          onClick={() => setActiveModalProject(project)}
-                          variant={isDark ? 'inverted' : 'dark'}
-                          cursorLabel="Inspect"
-                        />
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`w-[46px] h-[46px] rounded-full border ${tagBorder} flex items-center justify-center hover:bg-[#ff4d1f] hover:border-[#ff4d1f] hover:text-white transition-colors`}
-                          title={`View ${project.title} on GitHub`}
-                          aria-label={`View ${project.title} on GitHub`}
+                    {/* 3 Metrics HUD */}
+                    <div className="grid grid-cols-3 gap-2.5 p-3 rounded-2xl bg-[#0c0e12] border border-white/5 font-mono text-center">
+                      {project.metrics.map((m) => (
+                        <div key={m.label} className="flex flex-col">
+                          <span className="text-[10px] text-[#71717a] uppercase">{m.label}</span>
+                          <span className="text-xs sm:text-sm font-bold text-[#ffdb70]">{m.value}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Tech stack tags */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="px-2.5 py-1 rounded-xl text-xs font-mono bg-white/5 border border-white/5 text-[#d4d4d8] group-hover:border-white/15 transition-colors"
                         >
-                          <Github className="w-4 h-4" />
-                        </a>
-                      </div>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Action buttons */}
+                    <div className="pt-2 flex flex-wrap items-center gap-4">
+                      <button
+                        onClick={() => setActiveModalProject(project)}
+                        className="futuristic-btn px-5 py-2.5 rounded-full text-xs font-mono font-bold flex items-center gap-1.5 shadow-md hover:scale-105 active:scale-95 transition-all"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>System Architecture</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-white/30 text-xs font-mono text-white flex items-center gap-2 transition-all"
+                      >
+                        <Github className="w-4 h-4" />
+                        <span>GitHub Repository</span>
+                        <ExternalLink className="w-3 h-3 opacity-60" />
+                      </a>
                     </div>
                   </div>
 
-                  {/* Right Column: Rich Editorial Architectural Showcase (Zooms 1.04x on Hover) */}
-                  <div className="p-3 sm:p-4 lg:p-4 order-1 lg:order-2">
-                    <div
-                      onClick={() => setActiveModalProject(project)}
-                      data-cursor="Case study"
-                      className={`w-full h-full min-h-[280px] sm:min-h-[360px] rounded-[14px] overflow-hidden relative cursor-pointer ${project.visualMock.canvasBg} text-white p-6 sm:p-9 flex flex-col justify-between`}
+                  {/* Right Floating Visual Simulation Window */}
+                  <div className="lg:col-span-5">
+                    <motion.div
+                      whileHover={{ scale: 1.02 }}
+                      transition={{ duration: 0.3 }}
+                      className="p-5 rounded-2xl bg-[#090b0e] border border-white/10 relative overflow-hidden space-y-4 group-hover:border-[#ffdb70]/40 group-hover:shadow-[0_10px_35px_rgba(255,219,112,0.1)] transition-all duration-500 shadow-xl"
                     >
-                      <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,0.72,0.12,1)] group-hover:scale-[1.03] flex flex-col justify-between h-full gap-6">
-                        {/* Top Header Strip */}
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="ref-mono text-[11px] uppercase tracking-wider text-white/75">
+                      {/* Window Title Bar */}
+                      <div className="flex items-center justify-between pb-3 border-b border-white/5 font-mono text-[11px]">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                          <span className="text-[#71717a] ml-2 truncate max-w-[150px]">
                             {project.visualMock.header}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm ref-mono text-[10.5px] text-white font-medium">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse" />
-                            {project.visualMock.status}
-                          </span>
                         </div>
+                        <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          {project.visualMock.status}
+                        </span>
+                      </div>
 
-                        {/* Center Editorial Feature Statement */}
-                        <div className="space-y-4 my-auto">
-                          <h4 className="text-[28px] sm:text-[36px] font-semibold tracking-[-0.04em] leading-[1.02] max-w-md">
-                            {project.visualMock.highlightLine}
-                          </h4>
-
-                          {/* Active Architecture Pipeline Chips */}
-                          <div className="flex flex-wrap gap-2">
-                            {project.visualMock.tags.map((tag, i) => (
+                      {/* Simulation Terminal Content */}
+                      <div className="space-y-3 font-mono text-xs">
+                        <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
+                          <span className="text-[10px] text-[#71717a] uppercase block mb-1.5">
+                            Active Architecture Pipeline:
+                          </span>
+                          <div className="flex flex-wrap gap-1">
+                            {project.visualMock.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="px-3 py-1 rounded-full bg-black/30 border border-white/20 ref-mono text-[11.5px] text-white"
+                                className="px-2 py-0.5 rounded text-[10px] bg-[#ffdb70]/10 border border-[#ffdb70]/30 text-[#ffdb70] font-semibold"
                               >
-                                {String(i + 1).padStart(2, '0')} · {tag}
+                                {tag}
                               </span>
                             ))}
                           </div>
                         </div>
 
-                        {/* Bottom Metrics Bar Inside Mock */}
-                        <div className="rounded-[12px] bg-black/30 backdrop-blur-md border border-white/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <p className="ref-mono text-[11.5px] text-white/85 leading-snug max-w-sm">
-                            {project.visualMock.details}
+                        <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 text-[11px] text-[#9ba1a5] leading-relaxed">
+                          <p className="text-[#ffdb70] mb-1 font-semibold">
+                            &gt; Verified Production Specifications:
                           </p>
-                          <div className="flex items-center gap-4 shrink-0">
-                            {project.metrics.map((m) => (
-                              <div key={m.label} className="text-left sm:text-right">
-                                <div className="ref-mono text-[9.5px] uppercase text-white/55">
-                                  {m.label}
-                                </div>
-                                <div className="ref-mono text-[12px] font-semibold text-white">
-                                  {m.value}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
+                          <p>{project.visualMock.details}</p>
                         </div>
                       </div>
-                    </div>
+
+                      {/* Bottom Telemetry Chip */}
+                      <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-[#71717a]">
+                        <span>Source: Verified Engine</span>
+                        <button
+                          onClick={() => setActiveModalProject(project)}
+                          className="text-[#ffdb70] hover:underline flex items-center gap-1"
+                        >
+                          <span>Inspect Specs</span>
+                          <span>&rarr;</span>
+                        </button>
+                      </div>
+                    </motion.div>
                   </div>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
       </div>
 
-      {/* Deep-Dive Architecture Modal (Crisp Editorial Reference Surface) */}
+      {/* Deep-Dive Architecture Detail Modal */}
       <AnimatePresence>
         {activeModalProject && (
-          <div className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-[#0e0e0e]/75 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.97 }}
-              transition={{ duration: 0.35, ease: [0.22, 0.72, 0.12, 1] }}
-              className="bg-white text-[#0e0e0e] border border-black/15 rounded-[20px] p-6 sm:p-9 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[0_32px_80px_rgba(14,14,14,0.3)] relative"
+              initial={{ opacity: 0, scale: 0.92, y: 25 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 25 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="glass-panel p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative rounded-3xl border border-[#ffdb70]/30 shadow-[0_25px_80px_rgba(0,0,0,0.9)]"
             >
               <button
-                type="button"
                 onClick={() => setActiveModalProject(null)}
-                className="absolute top-5 right-5 w-10 h-10 rounded-full border border-black/15 flex items-center justify-center text-[#0e0e0e] hover:bg-[#0e0e0e] hover:text-white transition-colors"
-                aria-label="Close modal"
+                className="absolute top-5 right-5 p-2 rounded-2xl bg-white/5 text-[#a1a1aa] hover:text-white border border-white/10 hover:border-[#ffdb70]/50 transition-colors"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
 
-              <div className="pr-10 space-y-1.5 mb-6">
-                <div className="ref-mono text-[11.5px] uppercase text-[#ff4d1f] font-medium">
-                  {activeModalProject.index} · {activeModalProject.category}
-                </div>
-                <h3 className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.04em] leading-none">
+              <div className="mb-5 pr-8">
+                <span className="text-xs font-mono text-[#ffdb70] uppercase tracking-wider flex items-center gap-1.5 font-semibold">
+                  <Activity className="w-3.5 h-3.5" />
+                  {activeModalProject.category}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">
                   {activeModalProject.title}
                 </h3>
-                <p className="ref-mono text-[12px] text-[#6e6a63] pt-1">
+                <p className="text-xs font-mono text-[#9ba1a5] mt-1">
                   {activeModalProject.subtitle}
                 </p>
               </div>
 
-              {/* Metrics Strip */}
-              <div className="grid grid-cols-3 gap-3 p-4 rounded-[14px] bg-[#f4f2ee] border border-black/10 mb-6">
+              {/* Metrics Row */}
+              <div className="grid grid-cols-3 gap-2.5 mb-6 p-3 rounded-2xl bg-[#0d0f13] border border-white/5 font-mono text-center">
                 {activeModalProject.metrics.map((m) => (
-                  <div key={m.label}>
-                    <div className="ref-mono text-[10px] uppercase text-[#6e6a63]">{m.label}</div>
-                    <div className="text-[15px] font-semibold text-[#ff4d1f] mt-0.5">
-                      {m.value}
-                    </div>
+                  <div key={m.label} className="flex flex-col">
+                    <span className="text-[10px] text-[#71717a] uppercase">{m.label}</span>
+                    <span className="text-sm font-bold text-[#ffdb70]">{m.value}</span>
                   </div>
                 ))}
               </div>
 
-              {/* Highlights */}
-              <div className="space-y-3 mb-6">
-                <div className="ref-mono text-[11px] uppercase text-[#6e6a63] flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#ff4d1f]" />
-                  <span>System Architecture &amp; Engineering Highlights</span>
-                </div>
-                <ul className="divide-y divide-black/10 border-t border-b border-black/10">
+              {/* Architectural Highlights */}
+              <div className="mb-6">
+                <h4 className="text-xs font-mono uppercase text-[#a1a1aa] mb-3 flex items-center gap-2 font-semibold tracking-wider">
+                  <CheckCircle2 className="w-4 h-4 text-[#ffdb70]" />
+                  System Architecture & Production Highlights
+                </h4>
+                <ul className="space-y-2.5">
                   {activeModalProject.fullDetails.map((detail, i) => (
                     <li
                       key={i}
-                      className="py-3 text-[13.5px] leading-relaxed text-[#2a2927] flex items-start gap-3"
+                      className="text-xs text-[#d4d4d8] leading-relaxed flex items-start gap-2.5 bg-[#14161a] p-3.5 rounded-2xl border border-white/5"
                     >
-                      <span className="ref-mono text-[11px] text-[#ff4d1f] mt-1">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
+                      <span className="text-[#ffdb70] font-bold mt-0.5">•</span>
                       <span>{detail}</span>
                     </li>
                   ))}
@@ -538,15 +544,15 @@ export default function PortfolioSection() {
               </div>
 
               {/* Tech Stack */}
-              <div className="mb-7">
-                <div className="ref-mono text-[11px] uppercase text-[#6e6a63] mb-2.5">
-                  Technologies Implemented
-                </div>
-                <div className="flex flex-wrap gap-1.5">
+              <div className="mb-6">
+                <h4 className="text-xs font-mono uppercase text-[#a1a1aa] mb-2.5 font-semibold tracking-wider">
+                  Tech Stack Implemented
+                </h4>
+                <div className="flex flex-wrap gap-2">
                   {activeModalProject.tech.map((t) => (
                     <span
                       key={t}
-                      className="px-3 py-1 rounded-full bg-[#f4f2ee] border border-black/10 text-[12px] font-medium text-[#0e0e0e]"
+                      className="px-3 py-1 rounded-xl text-xs font-mono bg-[#181a1f] border border-white/10 text-[#ffdb70]"
                     >
                       {t}
                     </span>
@@ -554,21 +560,23 @@ export default function PortfolioSection() {
                 </div>
               </div>
 
-              {/* Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-black/10">
-                <SlideArrowButton
-                  label="View GitHub Repository"
+              {/* Action Buttons */}
+              <div className="pt-5 border-t border-white/10 flex items-center justify-between">
+                <a
                   href={activeModalProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="accent"
-                />
-                <button
-                  type="button"
-                  onClick={() => setActiveModalProject(null)}
-                  className="ref-ul text-[13.5px] font-medium text-[#0e0e0e]"
+                  className="futuristic-btn px-5 py-2.5 rounded-2xl text-xs font-mono font-bold flex items-center gap-2 shadow-lg"
                 >
-                  Close preview
+                  <Github className="w-4 h-4" />
+                  <span>View GitHub Repository</span>
+                </a>
+
+                <button
+                  onClick={() => setActiveModalProject(null)}
+                  className="px-4 py-2 rounded-2xl text-xs font-mono text-[#a1a1aa] hover:text-white"
+                >
+                  Close
                 </button>
               </div>
             </motion.div>
