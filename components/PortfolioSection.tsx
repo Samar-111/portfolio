@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import SlideArrowButton from './SlideArrowButton';
+import ScrollHighlightText from './ScrollHighlightText';
 
 export interface Project {
   id: string;
@@ -351,9 +352,15 @@ export default function PortfolioSection() {
                         </p>
                       </div>
 
-                      <p className={`text-[14.5px] leading-[1.55] max-w-md ${bodyText}`}>
-                        {project.description}
-                      </p>
+                      <ScrollHighlightText
+                        as="p"
+                        className="text-[14.5px] leading-[1.55] max-w-md"
+                        fromColor={isDark ? '#66635e' : '#a8a29e'}
+                        toColor={isDark ? '#ffffff' : '#0e0e0e'}
+                        start="top 90%"
+                        end="bottom 62%"
+                        segments={[{ text: project.description }]}
+                      />
 
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {project.tech.map((t) => (

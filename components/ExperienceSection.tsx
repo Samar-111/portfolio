@@ -65,8 +65,11 @@ export default function ExperienceSection() {
               <div className="ref-mono text-[12px] text-white/60">Samar Anand</div>
               <ScrollHighlightText
                 as="h3"
-                className="text-[28px] sm:text-[34px] font-medium tracking-[-0.04em] leading-[1.1] text-white"
-                offset={['start 92%', 'center 52%']}
+                className="text-[28px] sm:text-[34px] font-medium tracking-[-0.04em] leading-[1.1]"
+                fromColor="#5c5a56"
+                toColor="#ffffff"
+                start="top 88%"
+                end="bottom 54%"
                 segments={[
                   {
                     text: 'AI & Full Stack Engineer, building multi-agent pipelines and resilient web platforms end to end.',
@@ -116,7 +119,15 @@ export default function ExperienceSection() {
                     </h4>
                   </div>
                   <div className="ref-mono text-[11.5px] text-[#ff4d1f]">{item.meta}</div>
-                  <p className="text-[14px] text-[#2a2927] leading-relaxed pt-1">{item.desc}</p>
+                  <ScrollHighlightText
+                    as="p"
+                    className="text-[14px] leading-relaxed pt-1"
+                    fromColor="#a19c94"
+                    toColor="#0e0e0e"
+                    start="top 90%"
+                    end="bottom 64%"
+                    segments={[{ text: item.desc }]}
+                  />
                 </dd>
               </div>
             ))}

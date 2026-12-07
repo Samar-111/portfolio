@@ -15,7 +15,7 @@ export default function Footer() {
   return (
     <footer
       id="site-footer"
-      className="bg-[#0e0e0e] text-white rounded-t-[20px] pt-14 sm:pt-20 pb-8 overflow-hidden relative z-10"
+      className="bg-[#0e0e0e] text-white pt-14 sm:pt-20 pb-8 overflow-hidden relative z-10"
     >
       <div className="ref-wrap">
         {/* Top Grid (.ft-grid: 1.15fr 1fr) */}

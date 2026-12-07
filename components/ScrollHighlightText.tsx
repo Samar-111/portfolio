@@ -1,13 +1,10 @@
 'use client';
 
-import { useRef } from 'react';
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-  MotionValue,
-} from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export interface TextSegment {
   text: string;
@@ -16,53 +13,30 @@ export interface TextSegment {
   bold?: boolean;
 }
 
-interface ScrollWordProps {
-  word: string;
-  progress: MotionValue<number>;
-  range: [number, number];
-  dim?: boolean;
-  accent?: boolean;
-  bold?: boolean;
-}
-
-function ScrollWord({ word, progress, range, dim, accent, bold }: ScrollWordProps) {
-  const maxOpacity = dim ? 0.55 : 1;
-  const opacity = useTransform(progress, range, [0.16, maxOpacity]);
-
-  return (
-    <span className="inline-block mr-[0.24em]">
-      <motion.span
-        style={{ opacity }}
-        className={`inline-block ${accent ? 'text-[#ff4d1f]' : ''} ${
-          bold ? 'font-semibold' : ''
-        }`}
-      >
-        {word}
-      </motion.span>
-    </span>
-  );
-}
-
 interface ScrollHighlightTextProps {
   segments: TextSegment[];
   className?: string;
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'div';
-  offset?: [any, any];
+  fromColor?: string;
+  toColor?: string;
+  dimToColor?: string;
+  accentColor?: string;
+  start?: string;
+  end?: string;
 }
 
 export default function ScrollHighlightText({
   segments,
   className = '',
   as = 'p',
-  offset = ['start 90%', 'center 48%'],
+  fromColor = '#5e5c58',
+  toColor = '#ffffff',
+  dimToColor = '#a8a29e',
+  accentColor = '#ff4d1f',
+  start = 'top 86%',
+  end = 'bottom 52%',
 }: ScrollHighlightTextProps) {
   const containerRef = useRef<HTMLElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset,
-  });
 
   const words: { word: string; dim?: boolean; accent?: boolean; bold?: boolean }[] = [];
   segments.forEach((seg) => {
@@ -78,42 +52,70 @@ export default function ScrollHighlightText({
     });
   });
 
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const wordNodes = container.querySelectorAll<HTMLElement>('[data-scroll-word]');
+    if (!wordNodes.length) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      wordNodes.forEach((el) => {
+        el.style.color = el.dataset.targetColor || toColor;
+      });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.set(wordNodes, { color: fromColor });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: container,
+          start,
+          end,
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      tl.to(wordNodes, {
+        color: (_idx: number, target: HTMLElement) => target.dataset.targetColor || toColor,
+        stagger: 0.14,
+        duration: 0.4,
+        ease: 'none',
+      });
+    }, container);
+
+    return () => {
+      ctx.revert();
+    };
+  }, [fromColor, toColor, start, end, segments]);
+
   const Tag = as as any;
-
-  if (prefersReducedMotion) {
-    return (
-      <Tag ref={containerRef} className={className}>
-        {segments.map((seg, i) => (
-          <span
-            key={i}
-            className={`${seg.dim ? 'opacity-60' : ''} ${
-              seg.accent ? 'text-[#ff4d1f]' : ''
-            } ${seg.bold ? 'font-semibold' : ''}`}
-          >
-            {seg.text}{' '}
-          </span>
-        ))}
-      </Tag>
-    );
-  }
-
-  const total = Math.max(words.length, 1);
 
   return (
     <Tag ref={containerRef} className={className}>
       {words.map((item, idx) => {
-        const start = idx / total;
-        const end = Math.min(1, (idx + 1.4) / total);
+        const targetColor = item.accent
+          ? accentColor
+          : item.dim
+          ? dimToColor
+          : toColor;
+
         return (
-          <ScrollWord
-            key={idx}
-            word={item.word}
-            progress={scrollYProgress}
-            range={[start, end]}
-            dim={item.dim}
-            accent={item.accent}
-            bold={item.bold}
-          />
+          <span key={idx}>
+            <span
+              data-scroll-word
+              data-target-color={targetColor}
+              style={{ color: fromColor }}
+              className={item.bold ? 'font-semibold' : undefined}
+            >
+              {item.word}
+            </span>
+            {idx < words.length - 1 ? ' ' : ''}
+          </span>
         );
       })}
     </Tag>

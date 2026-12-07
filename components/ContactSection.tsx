@@ -37,20 +37,46 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="pb-[var(--sec)] relative">
+    <section
+      id="contact"
+      className="bg-[#0e0e0e] text-white rounded-t-[20px] pt-14 sm:pt-20 pb-8 border-b border-white/10 relative"
+    >
       <div className="ref-wrap">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-[12px] items-stretch">
-          {/* Left Dark CTA Card (.cl-t) */}
-          <div className="rounded-[20px] bg-[#0e0e0e] text-white p-7 sm:p-11 lg:p-14 flex flex-col justify-between gap-10 min-h-[460px] lg:min-h-[580px]">
-            <ScrollHighlightText
-              as="h2"
-              className="ref-h2 text-white max-w-[13ch]"
-              offset={['start 92%', 'center 52%']}
-              segments={[
-                { text: 'Your next system starts with' },
-                { text: 'one short email.', accent: true },
-              ]}
-            />
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-12 items-center">
+          {/* Left Content Column (Pure #0e0e0e Integration, GSAP Word Highlight Grey -> White) */}
+          <div className="flex flex-col justify-between gap-10 py-4">
+            <div className="space-y-6">
+              <div className="ref-mono text-[11.5px] uppercase tracking-[0.08em] text-[#ff4d1f]">
+                Connect &amp; Collaborate
+              </div>
+
+              <ScrollHighlightText
+                as="h2"
+                className="ref-h2 max-w-[13ch]"
+                fromColor="#5c5a56"
+                toColor="#ffffff"
+                start="top 88%"
+                end="bottom 54%"
+                segments={[
+                  { text: 'Your next system starts with' },
+                  { text: 'one short email.', accent: true },
+                ]}
+              />
+
+              <ScrollHighlightText
+                as="p"
+                className="text-[16px] sm:text-[18px] leading-[1.55] max-w-xl"
+                fromColor="#5c5a56"
+                toColor="#ffffff"
+                start="top 90%"
+                end="bottom 62%"
+                segments={[
+                  {
+                    text: 'Open to Software Engineering, AI/ML Engineer, Generative AI, and Full-Stack roles. Reach out directly for opportunities, collaborations, or technical discussions.',
+                  },
+                ]}
+              />
+            </div>
 
             <div className="space-y-6">
               <div className="flex flex-wrap items-center gap-4">
@@ -120,32 +146,31 @@ export default function ContactSection() {
                     <span>LinkedIn</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </a>
+                  <a
+                    href="https://leetcode.com/u/Sam9798/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white inline-flex items-center gap-0.5"
+                  >
+                    <span>LeetCode</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Edge-to-Edge Orange Canvas with Flush Cutout Portrait (Zero Inner Frame!) */}
-          <div
-            className="rounded-[20px] overflow-hidden relative flex items-end justify-center min-h-[380px] lg:min-h-[580px]"
-            style={{
-              background:
-                'radial-gradient(85% 95% at 50% 42%, #ffa043 0%, #ff8420 26%, #f56c12 58%, #b8420a 100%)',
-            }}
-          >
-            {/* Subtle Rim Aura Behind Cutout */}
-            <div
-              className="absolute inset-0 pointer-events-none mix-blend-screen opacity-75"
-              style={{
-                background:
-                  'radial-gradient(circle at 50% 58%, rgba(255, 224, 150, 0.7) 0%, transparent 65%)',
-              }}
-              aria-hidden="true"
-            />
+          {/* Right Bottom Photograph: Original Black-Background Studio Portrait Blended Seamlessly (Zero Circle, Zero Card, Zero Border, Zero Anime Filter!) */}
+          <div className="flex items-end justify-center lg:justify-end">
             <img
-              src="/avatar-cutout.png"
+              src="/avatar.jpg"
               alt="Samar Anand"
-              className="relative z-10 w-auto h-[92%] max-h-[540px] object-contain object-bottom contrast-[1.04] saturate-[1.08] drop-shadow-[0_14px_40px_rgba(42,12,2,0.35)]"
+              className="w-full max-w-[490px] h-auto object-contain block select-none"
+              style={{
+                maskImage: 'radial-gradient(ellipse 92% 92% at 50% 48%, black 60%, transparent 100%)',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 92% 92% at 50% 48%, black 60%, transparent 100%)',
+              }}
             />
           </div>
         </div>
@@ -154,7 +179,7 @@ export default function ContactSection() {
       {/* Direct Message Composer Modal */}
       <AnimatePresence>
         {modalOpen && (
-          <div className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-[#0e0e0e]/75 backdrop-blur-md">
+          <div className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-[#0e0e0e]/80 backdrop-blur-md">
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}

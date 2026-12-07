@@ -50,12 +50,9 @@ export default function FaqSection() {
             </h2>
 
             <div className="p-4 sm:p-5 rounded-[16px] bg-white border border-black/10 flex items-center gap-4 max-w-md shadow-[0_8px_24px_rgba(14,14,14,0.04)]">
-              <div className="w-[76px] h-[76px] rounded-[12px] overflow-hidden shrink-0 bg-[#0a0a0c]">
-                <img
-                  src="/avatar.jpg"
-                  alt="Samar Anand"
-                  className="w-full h-full object-cover object-top"
-                />
+              <div className="w-[72px] h-[72px] rounded-[12px] shrink-0 bg-[#0e0e0e] text-white flex flex-col items-center justify-center">
+                <span className="text-[22px] font-semibold tracking-tight leading-none">SA</span>
+                <span className="ref-mono text-[9px] text-[#ff4d1f] mt-1">DIRECT</span>
               </div>
               <div className="space-y-2">
                 <p className="text-[13.5px] leading-snug text-[#2a2927]">
