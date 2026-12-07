@@ -142,7 +142,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Edge-to-Edge Full-Height Transparent Cutout Portrait (Zero Card/Border/Box!) */}
+          {/* Transparent Anime Character Cutout — decorative foreground over existing stage (Zero Frame/Box/Border!) */}
           <motion.div
             initial={prefersReducedMotion ? false : { y: 48, opacity: 0 }}
             animate={{
@@ -155,24 +155,18 @@ export default function HeroSection() {
               opacity: { duration: 0.85, delay: 0.18 },
               x: { type: 'spring', stiffness: 100, damping: 22 },
             }}
-            className="pointer-events-none select-none absolute inset-x-0 bottom-0 z-20 flex justify-center lg:justify-end lg:pr-[2%]"
+            className="pointer-events-none select-none absolute inset-x-0 bottom-0 z-20 flex justify-center lg:justify-end lg:translate-x-[7%]"
           >
             <img
               src="/hero-anime-cutout.png"
               alt="Samar Anand"
-              className="w-auto h-[350px] sm:h-[460px] md:h-[580px] lg:h-[min(78svh,720px)] max-w-full lg:max-w-[96%] object-contain object-bottom contrast-[1.03] saturate-[1.05] drop-shadow-[0_12px_45px_rgba(42,12,2,0.38)]"
+              className="pointer-events-none w-auto h-[320px] sm:h-[430px] md:h-[540px] lg:h-[min(74svh,680px)] max-w-full lg:max-w-none object-contain object-bottom contrast-[1.03] saturate-[1.05] drop-shadow-[0_14px_40px_rgba(42,12,2,0.38)]"
             />
           </motion.div>
 
-          {/* Subtle Bottom Scrim so CTA text stays crisp without tinting upper torso */}
-          <div
-            className="absolute inset-x-0 bottom-0 h-[30%] pointer-events-none z-[25] bg-gradient-to-t from-[#3b1202]/80 via-[#6b2004]/35 to-transparent lg:w-[54%] lg:h-[40%] lg:bg-gradient-to-tr lg:from-[#5a1b03]/70 lg:via-transparent"
-            aria-hidden="true"
-          />
-
           {/* Bottom-Left Stage Lede, CTAs & Proof */}
-          <div className="relative z-30 flex flex-col gap-3.5 sm:gap-4 max-w-md pt-40 sm:pt-48 md:pt-0">
-            <div className="ah-mono-font text-[11px] sm:text-[11.5px] uppercase tracking-[0.08em] text-white/95 flex items-center gap-2.5">
+          <div className="relative z-30 flex flex-col gap-3.5 sm:gap-4 max-w-md pt-48 sm:pt-56 md:pt-0">
+            <div className="ah-mono-font text-[11px] sm:text-[11.5px] uppercase tracking-[0.08em] text-white flex items-center gap-2.5 drop-shadow-[0_1px_6px_rgba(29,9,2,0.8)]">
               <span className="w-4 h-[1px] bg-white/75" />
               <span>AI &amp; FULL STACK ENGINEER</span>
             </div>
@@ -211,7 +205,7 @@ export default function HeroSection() {
                   300+ DSA
                 </span>
               </div>
-              <p className="text-[12px] text-white/90 leading-tight max-w-[230px]">
+              <p className="text-[12px] text-white leading-tight max-w-[230px] drop-shadow-[0_1px_6px_rgba(29,9,2,0.85)]">
                 AlgoUniversity Hall of Fame · VIT Bhopal CS (AI &amp; ML)
               </p>
             </div>
