@@ -1,33 +1,37 @@
-import BackgroundCanvas from '@/components/BackgroundCanvas';
+import Preloader from '@/components/Preloader';
+import CustomCursor from '@/components/CustomCursor';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
+import IntroSection from '@/components/IntroSection';
 import PortfolioSection from '@/components/PortfolioSection';
-import ExperienceSection from '@/components/ExperienceSection';
 import SkillsSection from '@/components/SkillsSection';
 import SpotlightSection from '@/components/SpotlightSection';
+import AboutSection from '@/components/AboutSection';
+import ExperienceSection from '@/components/ExperienceSection';
+import FaqSection from '@/components/FaqSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#050507] text-white selection:bg-[#ffdb70]/20 selection:text-white overflow-hidden">
-      {/* Background Interactive Canvas & Grid Pattern */}
-      <BackgroundCanvas />
-      <div className="fixed inset-0 bg-dot-pattern opacity-40 pointer-events-none z-0" />
-
-      {/* Floating Island Navigation Dock */}
+    <>
+      <Preloader />
+      <CustomCursor />
       <Navbar />
 
-      {/* Main Page Flow */}
-      <div className="relative z-10">
+      <main className="relative bg-[#f4f2ee] text-[#0e0e0e]">
         <HeroSection />
+        <IntroSection />
         <PortfolioSection />
-        <ExperienceSection />
         <SkillsSection />
         <SpotlightSection />
+        <AboutSection />
+        <ExperienceSection />
+        <FaqSection />
         <ContactSection />
-        <Footer />
-      </div>
-    </main>
+      </main>
+
+      <Footer />
+    </>
   );
 }

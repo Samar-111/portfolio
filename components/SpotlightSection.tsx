@@ -1,240 +1,210 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import {
-  Trophy,
-  Award,
-  Code2,
-  Users,
-  ShieldCheck,
-  Sparkles,
-  ExternalLink,
-  Flame,
-  ArrowUpRight,
-  Terminal,
-  CheckCircle,
-} from 'lucide-react';
-import ScrollReveal from './ScrollReveal';
+import { ArrowUpRight, Award, Code2, Flame, ShieldCheck, Trophy } from 'lucide-react';
 
-const cpDistinctions = [
-  {
-    title: 'Codeforces',
-    handle: 'Samar__009',
-    detail: 'Specialist on Codeforces with a Peak Rating of 1421. Solved 300+ problems across competitive programming circuits.',
-    badge: 'Specialist • Max: 1421',
-    icon: Trophy,
-    url: 'https://codeforces.com/profile/Samar__009',
-    stat: '1421',
-    statLabel: 'Peak Rating',
-  },
-  {
-    title: 'LeetCode',
-    handle: 'Sam9798',
-    detail: 'Solved 300+ Data Structures & Algorithms challenges across Dynamic Programming, Graph Theory, Trees & Systems.',
-    badge: '300+ Problems Solved',
-    icon: Code2,
-    url: 'https://leetcode.com/u/Sam9798/',
-    stat: '300+',
-    statLabel: 'Problems Solved',
-  },
-  {
-    title: 'AlgoUniversity Hall of Fame',
-    handle: 'Mentee Inductee',
-    detail: 'Selected as a mentee from 60,000+ applicants into the intensive AlgoUniversity Programming Camp.',
-    badge: 'Top Mentee / 60k+ applicants',
-    icon: Award,
-    url: 'https://github.com/Samar-111',
-    stat: 'Top 0.1%',
-    statLabel: 'Selectivity Rate',
-  },
-  {
-    title: 'Hackathons & Competitions',
-    handle: '2× Adobe Hackathon',
-    detail: 'Competed in 5+ Hackathons including two rounds of Adobe Hackathon engineering rapid prototypes under time constraints.',
-    badge: '5+ Hackathons Competitor',
-    icon: Flame,
-    url: 'https://github.com/Samar-111',
-    stat: '5+',
-    statLabel: 'Hackathons',
-  },
-];
-
-const credentials = [
-  {
-    title: 'GirlScript Summer of Code (GSSoC)',
-    issuer: 'GirlScript Foundation',
-    detail: 'Selected as Open Source Contributor & appointed as Campus Ambassador for GSSoC and Internshala student program.',
-    badge: 'Open Source Leader',
-    type: 'leadership',
-    year: '2024',
-  },
+const certifications = [
   {
     title: 'Microsoft Azure Fundamentals DP-900',
     issuer: 'Microsoft',
-    detail: 'Cloud architecture, security postures, Azure governance, and scalable workload deployment.',
-    badge: 'Cloud Certified',
-    type: 'cert',
     year: '2024',
+    detail: 'Cloud architecture, security postures, Azure governance & scalable workloads.',
   },
   {
     title: 'MERN Full Stack Development',
     issuer: 'Ethnus',
-    detail: 'Comprehensive React, Node.js, Express, MongoDB, and RESTful service engineering.',
-    badge: 'Full Stack',
-    type: 'cert',
     year: '2025',
+    detail: 'React, Node.js, Express, MongoDB & RESTful service engineering.',
   },
   {
     title: 'Applied Machine Learning in Python',
     issuer: 'University of Michigan',
-    detail: 'Supervised & unsupervised learning models, Scikit-learn pipelines, and evaluation metrics.',
-    badge: 'ML Certified',
-    type: 'cert',
     year: '2024',
+    detail: 'Supervised/unsupervised models, Scikit-learn pipelines & evaluation metrics.',
   },
   {
     title: 'Generative AI & Artificial Intelligence',
     issuer: 'Infosys Springboard',
-    detail: 'Core LLM concepts, Prompt Engineering, foundational AI algorithms, and intelligent systems design.',
-    badge: 'GenAI & AI',
-    type: 'cert',
     year: '2024',
+    detail: 'Core LLM concepts, prompt engineering & intelligent systems design.',
   },
 ];
 
 export default function SpotlightSection() {
   return (
-    <section id="spotlight" className="py-24 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <ScrollReveal direction="up" delay={0.1}>
-          <div className="space-y-3 mb-16">
-            <div className="section-tag">
-              <Trophy className="w-3.5 h-3.5 text-[#ffdb70]" />
-              <span>Spotlight & Distinctions</span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
-              Competitive Edge & <span className="text-gold-gradient">Credentials</span>
-            </h2>
-            <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl leading-relaxed">
-              Proven algorithmic excellence on Codeforces and LeetCode, competitive hackathons, open-source community leadership, and verified industry certifications.
+    <section id="spotlight" className="py-[var(--sec)] relative">
+      <div className="ref-wrap">
+        {/* Section Header (.shead) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
+          <h2 className="ref-h2 text-[#0e0e0e] max-w-[14ch]">
+            Milestones &amp; credentials
+          </h2>
+
+          <div className="md:text-right space-y-2 max-w-md">
+            <p className="text-[14.5px] text-[#2a2927] leading-relaxed">
+              Proven algorithmic problem-solving, competitive hackathons, open-source community
+              leadership, and verified certifications.
             </p>
           </div>
-        </ScrollReveal>
-
-        {/* Competitive Programming & Distinctions Grid with Scroll-Driven Popups */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {cpDistinctions.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <ScrollReveal
-                key={item.title}
-                direction="pop"
-                distance={25}
-                delay={0.1 + idx * 0.08}
-              >
-                <a
-                  href={item.url}
-                  target={item.url.startsWith('http') ? '_blank' : '_self'}
-                  rel="noopener noreferrer"
-                  className="glass-card rounded-[32px] p-6 sm:p-7 flex flex-col justify-between group hover:border-[#ffdb70]/50 hover:shadow-[0_15px_40px_-10px_rgba(255,219,112,0.18)] transition-all duration-300 relative overflow-hidden h-full"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-[#ffdb70] group-hover:scale-110 transition-transform">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#ffdb70]/10 border border-[#ffdb70]/25 text-[#ffdb70] font-semibold">
-                        {item.badge}
-                      </span>
-                    </div>
-
-                    <div className="mb-3">
-                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white group-hover:text-[#ffdb70] transition-colors">
-                        {item.stat}
-                      </div>
-                      <span className="text-[10px] font-mono uppercase text-[#71717a] font-semibold">
-                        {item.statLabel}
-                      </span>
-                    </div>
-
-                    <h3 className="text-base font-bold text-white group-hover:text-[#ffdb70] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs font-mono text-[#ffdb70] mt-0.5 mb-2 font-semibold">
-                      {item.handle}
-                    </p>
-                    <p className="text-xs text-[#a1a1aa] leading-relaxed">
-                      {item.detail}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-[#71717a] group-hover:text-white transition-colors">
-                    <span>Explore Profile</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                </a>
-              </ScrollReveal>
-            );
-          })}
         </div>
 
-        {/* Curated Collection of Verified Certifications & Leadership */}
-        <div className="space-y-6">
-          <ScrollReveal direction="up" delay={0.1}>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  Curated Credentials & Leadership Gallery
-                </h3>
-              </div>
-              <span className="text-xs font-mono text-[#71717a]">
-                {credentials.length} Verified Records
-              </span>
+        {/* Asymmetric 12-Column Bento Grid (.bento2) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[12px]">
+          {/* Card 1 (Cols 1-7): Dark Gradient Feature Card — Codeforces & LeetCode */}
+          <div className="lg:col-span-7 rounded-[20px] overflow-hidden bg-gradient-to-br from-[#0e0e0e] via-[#1c1614] to-[#ff4d1f]/35 text-white p-7 sm:p-10 min-h-[380px] sm:min-h-[440px] flex flex-col justify-between group relative">
+            <div className="flex items-center justify-between ref-mono text-[12px] text-white/65">
+              <span>01 / Competitive Programming</span>
+              <span>Codeforces &amp; LeetCode</span>
             </div>
-          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {credentials.map((c, idx) => (
-              <ScrollReveal
-                key={c.title}
-                direction="up"
-                distance={25}
-                delay={0.1 + idx * 0.06}
-              >
-                <div className="glass-card rounded-[32px] p-6 sm:p-7 flex flex-col justify-between group hover:border-[#ffdb70]/40 transition-all duration-300 h-full">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#ffdb70] font-semibold">
-                        {c.badge}
-                      </span>
-                      <span className="text-[10px] font-mono text-[#71717a]">
-                        {c.year}
-                      </span>
-                    </div>
-
-                    <h4 className="text-base font-bold text-white mb-1 group-hover:text-[#ffdb70] transition-colors leading-snug">
-                      {c.title}
-                    </h4>
-                    <p className="text-xs font-mono text-[#ffdb70] mb-2.5 font-medium">
-                      {c.issuer}
-                    </p>
-                    <p className="text-xs text-[#a1a1aa] leading-relaxed">
-                      {c.detail}
-                    </p>
+            <div className="my-auto py-6 space-y-5">
+              <div className="flex flex-wrap gap-6 sm:gap-10 items-baseline">
+                <div>
+                  <div className="text-[44px] sm:text-[56px] font-semibold tracking-[-0.05em] leading-none text-[#ff4d1f]">
+                    1421
                   </div>
-
-                  <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-[#71717a]">
-                    <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      Verified Credential
-                    </span>
-                    <CheckCircle className="w-3.5 h-3.5 text-white/20" />
+                  <div className="ref-mono text-[11px] text-white/65 mt-1">
+                    CODEFORCES SPECIALIST (MAX)
                   </div>
                 </div>
-              </ScrollReveal>
-            ))}
+                <div>
+                  <div className="text-[44px] sm:text-[56px] font-semibold tracking-[-0.05em] leading-none text-white">
+                    300+
+                  </div>
+                  <div className="ref-mono text-[11px] text-white/65 mt-1">
+                    LEETCODE &amp; CP SOLVED
+                  </div>
+                </div>
+              </div>
+
+              <h3 className="text-[clamp(2rem,1rem+2.2vw,3.4rem)] font-[620] tracking-[-0.055em] leading-[0.95]">
+                Algorithmic Rigor
+              </h3>
+              <p className="text-[14.5px] text-white/80 max-w-lg leading-relaxed">
+                Specialist on Codeforces (<span className="text-white font-mono">Samar__009</span>)
+                and consistent problem solver on LeetCode (
+                <span className="text-white font-mono">Sam9798</span>) across Dynamic Programming,
+                Graph Theory, Trees, and Systems.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-white/15">
+              <a
+                href="https://codeforces.com/profile/Samar__009"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white hover:text-[#ff4d1f] transition-colors"
+              >
+                <Trophy className="w-3.5 h-3.5 text-[#ff4d1f]" />
+                <span>Codeforces: Samar__009</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+
+              <a
+                href="https://leetcode.com/u/Sam9798/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white hover:text-[#ff4d1f] transition-colors"
+              >
+                <Code2 className="w-3.5 h-3.5 text-[#ff4d1f]" />
+                <span>LeetCode: Sam9798</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Card 2 (Cols 8-12): Solid Dark #0e0e0e Card — AlgoUniversity Hall of Fame */}
+          <div className="lg:col-span-5 rounded-[20px] bg-[#0e0e0e] text-white p-7 sm:p-10 min-h-[380px] sm:min-h-[440px] flex flex-col justify-between">
+            <div className="flex items-center justify-between ref-mono text-[12px] text-white/60">
+              <span>02 / Top 0.1% Selectivity</span>
+              <span>60,000+ Applicants</span>
+            </div>
+
+            <div className="space-y-4 my-auto py-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 ref-mono text-[11px] text-[#ff4d1f]">
+                <Award className="w-3.5 h-3.5" />
+                <span>HALL OF FAME INDUCTEE</span>
+              </div>
+
+              <h3 className="text-[clamp(2rem,1rem+2.2vw,3.4rem)] font-[620] tracking-[-0.055em] leading-[0.95]">
+                AlgoUniversity
+              </h3>
+
+              <p className="text-[14.5px] text-white/75 leading-relaxed">
+                Selected as a mentee from among 60,000+ applicants nationwide into the intensive
+                AlgoUniversity Programming Camp and inducted into their Hall of Fame.
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-white/15 ref-mono text-[12px] text-white/60">
+              Mentee Inductee · Intensive Algorithms &amp; Systems Track
+            </div>
+          </div>
+
+          {/* Card 3 (Cols 1-5): Crisp White Bordered Card — Hackathons & Open Source */}
+          <div className="lg:col-span-5 rounded-[20px] bg-white border border-black/10 text-[#0e0e0e] p-7 sm:p-10 min-h-[380px] sm:min-h-[440px] flex flex-col justify-between">
+            <div className="flex items-center justify-between ref-mono text-[12px] text-[#6e6a63]">
+              <span>03 / Hackathons &amp; Community</span>
+              <span>5+ Competitions</span>
+            </div>
+
+            <div className="space-y-4 my-auto py-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f4f2ee] border border-black/10 ref-mono text-[11px] text-[#ff4d1f]">
+                <Flame className="w-3.5 h-3.5" />
+                <span>2× ADOBE HACKATHON · GSSOC</span>
+              </div>
+
+              <h3 className="text-[clamp(2rem,1rem+2.2vw,3.4rem)] font-[620] tracking-[-0.055em] leading-[0.95]">
+                Build &amp; Lead
+              </h3>
+
+              <p className="text-[14.5px] text-[#2a2927] leading-relaxed">
+                Competed in 5+ hackathons including two rounds of Adobe Hackathon shipping rapid
+                prototypes. Open Source Contributor &amp; Campus Ambassador for GirlScript Summer of
+                Code (GSSoC) and Internshala.
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-black/10 flex items-center justify-between ref-mono text-[11.5px] text-[#6e6a63]">
+              <span>GSSoC Campus Ambassador</span>
+              <span>Internshala Rep</span>
+            </div>
+          </div>
+
+          {/* Card 4 (Cols 6-12): Warm Sand / Dark Contrast Grid — Verified Certifications */}
+          <div className="lg:col-span-7 rounded-[20px] bg-[#ece9e3] border border-black/10 text-[#0e0e0e] p-7 sm:p-10 min-h-[380px] sm:min-h-[440px] flex flex-col justify-between gap-6">
+            <div className="flex items-center justify-between ref-mono text-[12px] text-[#6e6a63]">
+              <span>04 / Verified Certifications</span>
+              <span>4 Industry Credentials</span>
+            </div>
+
+            <div className="space-y-3 my-auto">
+              <h3 className="text-[clamp(2rem,1rem+2.2vw,3.4rem)] font-[620] tracking-[-0.055em] leading-[0.95] mb-4">
+                Credentials
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {certifications.map((cert) => (
+                  <div
+                    key={cert.title}
+                    className="p-4 rounded-[14px] bg-white border border-black/10 flex flex-col justify-between gap-2"
+                  >
+                    <div className="flex items-center justify-between ref-mono text-[10.5px] text-[#6e6a63]">
+                      <span className="text-[#ff4d1f] font-medium">{cert.issuer}</span>
+                      <span>{cert.year}</span>
+                    </div>
+                    <div className="text-[14px] font-semibold tracking-tight leading-snug text-[#0e0e0e]">
+                      {cert.title}
+                    </div>
+                    <p className="text-[12px] text-[#6e6a63] leading-snug">{cert.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-black/10 flex items-center gap-2 ref-mono text-[11.5px] text-[#2a2927]">
+              <ShieldCheck className="w-4 h-4 text-[#ff4d1f]" />
+              <span>All academic &amp; industry credentials verified</span>
+            </div>
           </div>
         </div>
       </div>
