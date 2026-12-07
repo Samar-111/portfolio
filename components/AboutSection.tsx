@@ -1,6 +1,6 @@
 'use client';
 
-import MaskedWords from './MaskedWords';
+import ScrollHighlightText from './ScrollHighlightText';
 
 export default function AboutSection() {
   return (
@@ -18,11 +18,12 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Right Column: Masked Word-Rise Headline + Editorial Lead Bio */}
+          {/* Right Column: Scroll-Synchronized Word-by-Word Reveal Headline & Paragraphs */}
           <div className="space-y-6 lg:pb-4">
-            <MaskedWords
+            <ScrollHighlightText
               as="h2"
               className="ref-h2 text-[#0e0e0e]"
+              offset={['start 90%', 'center 48%']}
               segments={[
                 { text: "I'm Samar." },
                 {
@@ -32,23 +33,34 @@ export default function AboutSection() {
               ]}
             />
 
-            <div className="space-y-4 max-w-2xl">
-              <p className="ref-lead">
-                I&apos;m a Computer Science undergraduate at{' '}
-                <strong className="font-semibold text-[#0e0e0e]">VIT Bhopal University</strong>{' '}
-                (CGPA: <strong className="font-semibold text-[#0e0e0e]">8.69 / 10.00</strong>)
-                specializing in Artificial Intelligence &amp; Machine Learning — designing and
-                shipping multi-agent pipelines, clinical real-time platforms, and browser IDEs.
-              </p>
+            <div className="space-y-5 max-w-2xl">
+              <ScrollHighlightText
+                as="p"
+                className="ref-lead text-[#0e0e0e]"
+                offset={['start 96%', 'end 78%']}
+                segments={[
+                  { text: "I'm a Computer Science undergraduate at" },
+                  { text: 'VIT Bhopal University', bold: true },
+                  { text: '(CGPA:' },
+                  { text: '8.69 / 10.00)', bold: true },
+                  {
+                    text: 'specializing in Artificial Intelligence & Machine Learning — designing and shipping multi-agent pipelines, clinical real-time platforms, and browser IDEs.',
+                  },
+                ]}
+              />
 
-              <p className="ref-lead">
-                Selected from 60,000+ applicants into the{' '}
-                <strong className="font-semibold text-[#0e0e0e]">
-                  AlgoUniversity Programming Camp
-                </strong>{' '}
-                and inducted into their Hall of Fame, I bring algorithmic discipline (Codeforces
-                Specialist 1421, 300+ LeetCode) to every full-stack system I build.
-              </p>
+              <ScrollHighlightText
+                as="p"
+                className="ref-lead text-[#0e0e0e]"
+                offset={['start 96%', 'end 80%']}
+                segments={[
+                  { text: 'Selected from 60,000+ applicants into the' },
+                  { text: 'AlgoUniversity Programming Camp', bold: true },
+                  {
+                    text: 'and inducted into their Hall of Fame, I bring algorithmic discipline (Codeforces Specialist 1421, 300+ LeetCode) to every full-stack system I build.',
+                  },
+                ]}
+              />
             </div>
           </div>
         </div>

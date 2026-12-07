@@ -1,6 +1,7 @@
 'use client';
 
 import SlideArrowButton from './SlideArrowButton';
+import ScrollHighlightText from './ScrollHighlightText';
 
 const experiences = [
   {
@@ -62,10 +63,16 @@ export default function ExperienceSection() {
           <div className="rounded-[20px] bg-[#0e0e0e] text-white p-7 sm:p-10 flex flex-col justify-between gap-8 shadow-[0_24px_60px_rgba(14,14,14,0.16)]">
             <div className="space-y-4">
               <div className="ref-mono text-[12px] text-white/60">Samar Anand</div>
-              <h3 className="text-[28px] sm:text-[34px] font-medium tracking-[-0.04em] leading-[1.1]">
-                AI &amp; Full Stack Engineer, building multi-agent pipelines and resilient web
-                platforms end to end.
-              </h3>
+              <ScrollHighlightText
+                as="h3"
+                className="text-[28px] sm:text-[34px] font-medium tracking-[-0.04em] leading-[1.1] text-white"
+                offset={['start 92%', 'center 52%']}
+                segments={[
+                  {
+                    text: 'AI & Full Stack Engineer, building multi-agent pipelines and resilient web platforms end to end.',
+                  },
+                ]}
+              />
             </div>
 
             <div className="space-y-6">

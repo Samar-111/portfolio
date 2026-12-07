@@ -6,6 +6,15 @@ import { ArrowRight } from 'lucide-react';
 
 const heroLetters = ['S', 'A', 'M', 'A', 'R'];
 
+const particles = [
+  { left: '14%', top: '26%', size: 4, delay: '0s', dur: '7s' },
+  { left: '28%', top: '62%', size: 3, delay: '1.4s', dur: '8.5s' },
+  { left: '66%', top: '22%', size: 5, delay: '0.8s', dur: '6.5s' },
+  { left: '78%', top: '54%', size: 3, delay: '2.1s', dur: '9s' },
+  { left: '44%', top: '18%', size: 4, delay: '1.1s', dur: '7.5s' },
+  { left: '84%', top: '78%', size: 4, delay: '2.6s', dur: '8s' },
+];
+
 export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
@@ -15,7 +24,7 @@ export default function HeroSection() {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setMouseOffset({ x: nx * 14, y: ny * 10 });
+    setMouseOffset({ x: nx * 16, y: ny * 10 });
   };
 
   const handleStageMouseLeave = () => {
@@ -29,21 +38,51 @@ export default function HeroSection() {
   return (
     <section id="home" className="ahw">
       <div className="ah-hero">
-        {/* Left/Main Warm Orange Atmospheric Stage */}
+        {/* Left/Main Full-Bleed Orange Atmospheric Stage */}
         <div
           onMouseMove={handleStageMouseMove}
           onMouseLeave={handleStageMouseLeave}
-          className="relative min-h-[500px] md:min-h-full flex flex-col justify-between p-5 sm:p-8 lg:p-10 overflow-hidden rounded-[16px]"
+          className="relative min-h-[560px] sm:min-h-[640px] md:min-h-full flex flex-col justify-between p-5 sm:p-8 lg:p-10 overflow-hidden rounded-[16px]"
         >
-          {/* Reference Atmospheric Glow, Screen Haze & Vignette */}
+          {/* Reference Atmospheric Glow, Screen Haze, Rim Aura & Subtle Ember Particles */}
           <div className="ah-glow" />
           <div className="ah-haze" />
           <div className="ah-vignette" />
 
+          {/* Anime-Inspired Directional Warm Rim Glow Behind Subject */}
+          <div
+            className="absolute bottom-[-8%] left-1/2 -translate-x-1/2 lg:left-[56%] w-[78%] max-w-[680px] aspect-square rounded-full pointer-events-none mix-blend-screen opacity-75"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(255, 224, 150, 0.72) 0%, rgba(255, 132, 32, 0.32) 45%, transparent 72%)',
+            }}
+            aria-hidden="true"
+          />
+
+          {/* Subtle Drifting Light Embers */}
+          {!prefersReducedMotion && (
+            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+              {particles.map((pt, i) => (
+                <span
+                  key={i}
+                  className="absolute rounded-full bg-[#ffe6b3]/70 blur-[0.5px] animate-pulse"
+                  style={{
+                    left: pt.left,
+                    top: pt.top,
+                    width: pt.size,
+                    height: pt.size,
+                    animationDelay: pt.delay,
+                    animationDuration: pt.dur,
+                  }}
+                />
+              ))}
+            </div>
+          )}
+
           {/* Top Bar inside Stage: Small Avatar + Wordmark & Mobile Menu Trigger */}
-          <div className="relative z-20 flex items-center justify-between">
+          <div className="relative z-30 flex items-center justify-between">
             <a href="#home" className="inline-flex items-center gap-2.5 group">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-white/75 shadow-sm shrink-0 bg-[#0e0e0e]">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-white/80 shadow-sm shrink-0 bg-[#0e0e0e]">
                 <img
                   src="/avatar.jpg"
                   alt="Samar Anand"
@@ -66,10 +105,9 @@ export default function HeroSection() {
             </button>
           </div>
 
-          {/* Center Giant Condensed Uppercase Display Name + Clean Studio Portrait */}
-          <div className="relative z-10 my-auto pt-4 pb-6 flex flex-col justify-center items-center">
-            {/* Code markers matching <h1> ... </h1> */}
-            <div className="w-full relative flex items-center justify-center pt-5 pb-3 sm:pt-0 sm:pb-0">
+          {/* Giant Condensed Uppercase Display Name Behind Cutout Portrait */}
+          <div className="relative z-10 mt-2 sm:mt-4 mb-auto flex flex-col items-center justify-start pointer-events-none">
+            <div className="w-full relative flex items-center justify-center pt-5 pb-2 sm:pt-2 sm:pb-0">
               <span
                 className="ah-mono-font text-[10px] sm:text-[11px] text-white/70 absolute top-0 left-0 select-none"
                 aria-hidden="true"
@@ -96,43 +134,46 @@ export default function HeroSection() {
               </h1>
 
               <span
-                className="ah-mono-font text-[10px] sm:text-[11px] text-white/70 absolute bottom-0 right-0 select-none"
+                className="ah-mono-font text-[10px] sm:text-[11px] text-white/70 absolute -bottom-3 sm:bottom-0 right-0 select-none"
                 aria-hidden="true"
               >
                 &lt;/h1&gt;
               </span>
             </div>
-
-            {/* Clean, Original Studio Portrait (Zero badges, zero SVG labels, zero overlays) */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { y: 36, opacity: 0 }}
-              animate={{
-                y: 0,
-                opacity: 1,
-                x: mouseOffset.x,
-                rotateY: mouseOffset.x * 0.25,
-                rotateX: -mouseOffset.y * 0.2,
-              }}
-              transition={{
-                y: { duration: 0.9, delay: 0.2, ease: [0.3, 0.72, 0.12, 1] },
-                opacity: { duration: 0.8, delay: 0.2 },
-                x: { type: 'spring', stiffness: 120, damping: 20 },
-              }}
-              className="relative -mt-10 sm:-mt-16 lg:-mt-24 w-[210px] sm:w-[270px] lg:w-[320px] aspect-[4/4.6] rounded-[22px] overflow-hidden shadow-[0_28px_70px_rgba(42,12,2,0.45)] border border-white/25 bg-[#0a0a0c]"
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              <img
-                src="/avatar.jpg"
-                alt="Samar Anand"
-                className="w-full h-full object-cover object-top"
-              />
-            </motion.div>
           </div>
 
+          {/* Edge-to-Edge Full-Height Transparent Cutout Portrait (Zero Card/Border/Box!) */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { y: 48, opacity: 0 }}
+            animate={{
+              y: 0,
+              opacity: 1,
+              x: mouseOffset.x,
+            }}
+            transition={{
+              y: { duration: 1.05, delay: 0.18, ease: [0.22, 0.72, 0.12, 1] },
+              opacity: { duration: 0.85, delay: 0.18 },
+              x: { type: 'spring', stiffness: 100, damping: 22 },
+            }}
+            className="pointer-events-none select-none absolute inset-x-0 bottom-0 z-20 flex justify-center lg:justify-end lg:pr-[4%]"
+          >
+            <img
+              src="/avatar-cutout.png"
+              alt="Samar Anand"
+              className="w-auto h-[370px] sm:h-[490px] md:h-[620px] lg:h-[min(82svh,760px)] max-w-none object-contain object-bottom contrast-[1.04] saturate-[1.08] drop-shadow-[0_12px_45px_rgba(42,12,2,0.38)]"
+            />
+          </motion.div>
+
+          {/* Subtle Bottom Scrim so CTA text stays crisp without tinting upper torso */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-[30%] pointer-events-none z-[25] bg-gradient-to-t from-[#3b1202]/80 via-[#6b2004]/35 to-transparent lg:w-[54%] lg:h-[40%] lg:bg-gradient-to-tr lg:from-[#5a1b03]/70 lg:via-transparent"
+            aria-hidden="true"
+          />
+
           {/* Bottom-Left Stage Lede, CTAs & Proof */}
-          <div className="relative z-20 flex flex-col gap-4 max-w-lg">
-            <div className="ah-mono-font text-[11px] sm:text-[11.5px] uppercase tracking-[0.08em] text-white/90 flex items-center gap-2.5">
-              <span className="w-4 h-[1px] bg-white/70" />
+          <div className="relative z-30 flex flex-col gap-3.5 sm:gap-4 max-w-md pt-40 sm:pt-48 md:pt-0">
+            <div className="ah-mono-font text-[11px] sm:text-[11.5px] uppercase tracking-[0.08em] text-white/95 flex items-center gap-2.5">
+              <span className="w-4 h-[1px] bg-white/75" />
               <span>AI &amp; FULL STACK ENGINEER</span>
             </div>
 
@@ -140,7 +181,7 @@ export default function HeroSection() {
               <a
                 href="#projects"
                 data-cursor="Explore"
-                className="group inline-flex items-center gap-3 h-[46px] pl-5 pr-1.5 rounded-full bg-white text-[#1d0902] text-[14px] font-semibold tracking-[-0.01em] shadow-[0_12px_28px_rgba(42,12,2,0.2)] hover:scale-[1.02] transition-transform"
+                className="group inline-flex items-center gap-3 h-[46px] pl-5 pr-1.5 rounded-full bg-white text-[#1d0902] text-[14px] font-semibold tracking-[-0.01em] shadow-[0_12px_28px_rgba(42,12,2,0.28)] hover:scale-[1.02] transition-transform"
               >
                 <span>View my work</span>
                 <span className="relative w-[34px] h-[34px] rounded-full bg-[#ff4d1f] text-white grid place-items-center overflow-hidden">
@@ -159,18 +200,18 @@ export default function HeroSection() {
 
             {/* Proof Meta Row */}
             <div className="hidden sm:flex items-center gap-3 pt-1">
-              <div className="flex -space-x-1.5 items-center">
-                <span className="px-2.5 py-1 rounded-full bg-[#2a0c02]/55 backdrop-blur-sm border border-white/20 text-[11px] ah-mono-font text-white font-medium">
+              <div className="flex items-center gap-1.5">
+                <span className="px-2.5 py-1 rounded-full bg-[#2a0c02]/65 backdrop-blur-sm border border-white/25 text-[11px] ah-mono-font text-white font-medium">
                   8.69 CGPA
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-[#2a0c02]/55 backdrop-blur-sm border border-white/20 text-[11px] ah-mono-font text-white font-medium">
+                <span className="px-2.5 py-1 rounded-full bg-[#2a0c02]/65 backdrop-blur-sm border border-white/25 text-[11px] ah-mono-font text-white font-medium">
                   CF 1421
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-[#2a0c02]/55 backdrop-blur-sm border border-white/20 text-[11px] ah-mono-font text-white font-medium">
+                <span className="px-2.5 py-1 rounded-full bg-[#2a0c02]/65 backdrop-blur-sm border border-white/25 text-[11px] ah-mono-font text-white font-medium">
                   300+ DSA
                 </span>
               </div>
-              <p className="text-[12px] text-white/85 leading-tight max-w-[230px]">
+              <p className="text-[12px] text-white/90 leading-tight max-w-[230px]">
                 AlgoUniversity Hall of Fame · VIT Bhopal CS (AI &amp; ML)
               </p>
             </div>
@@ -182,7 +223,7 @@ export default function HeroSection() {
           initial={prefersReducedMotion ? false : { x: 40, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.18, ease: [0.3, 0.72, 0.12, 1] }}
-          className="ah-panel-font bg-[#fffaf5] text-[#1d0902] rounded-[16px] p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-[0_24px_64px_rgba(42,12,2,0.22)]"
+          className="ah-panel-font relative z-30 bg-[#fffaf5] text-[#1d0902] rounded-[16px] p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-[0_24px_64px_rgba(42,12,2,0.22)]"
         >
           {/* Top Inline Panel Nav */}
           <div className="hidden md:flex items-center justify-end gap-5 text-[13px] font-medium text-[#1d0902]">

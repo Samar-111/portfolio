@@ -10,7 +10,7 @@ import {
   Radio,
   Server,
 } from 'lucide-react';
-import MaskedWords from './MaskedWords';
+import ScrollHighlightText from './ScrollHighlightText';
 
 const stackPills = [
   { name: 'LangGraph', count: '5 agents', icon: Brain },
@@ -103,11 +103,12 @@ export default function IntroSection() {
       </div>
 
       <div className="ref-wrap relative z-10 space-y-10 sm:space-y-14">
-        {/* Giant Statement Heading */}
+        {/* Giant Word-by-Word Scroll-Scrubbed Statement */}
         <div className="text-[#0e0e0e]">
-          <MaskedWords
+          <ScrollHighlightText
             as="h2"
             className="ref-stmt max-w-[18ch]"
+            offset={['start 92%', 'center 42%']}
             segments={[
               {
                 text: 'Complex AI pipelines deserve interfaces that feel effortless.',
@@ -120,7 +121,7 @@ export default function IntroSection() {
           />
         </div>
 
-        {/* 7 Platform / Tech Stack Pills Row (2-col grid on mobile, 7th spans full width) */}
+        {/* 7 Platform / Tech Stack Pills Row */}
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
           {stackPills.map((item, idx) => {
             const Icon = item.icon;
@@ -145,39 +146,59 @@ export default function IntroSection() {
           })}
         </div>
 
-        {/* 3-Column Editorial Breakdown with 1.5px solid #0e0e0e top rule */}
+        {/* 3-Column Editorial Breakdown with Scroll-Linked Word Highlights */}
         <div className="border-t-[1.5px] border-[#0e0e0e] pt-7 sm:pt-9 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-black/10">
           <div className="md:pr-8 space-y-2.5">
             <h3 className="text-[15px] font-semibold text-[#0e0e0e] tracking-tight">
               What I build
             </h3>
-            <p className="text-[14.5px] leading-[1.55] text-[#2a2927]">
-              Autonomous multi-agent LangGraph workflows, real-time clinical and developer
-              platforms, and full-stack web applications from architecture to live deployment.
-            </p>
+            <ScrollHighlightText
+              as="p"
+              className="text-[14.5px] leading-[1.55] text-[#2a2927]"
+              offset={['start 96%', 'end 82%']}
+              segments={[
+                {
+                  text: 'Autonomous multi-agent LangGraph workflows, real-time clinical and developer platforms, and full-stack web applications from architecture to live deployment.',
+                },
+              ]}
+            />
           </div>
 
           <div className="md:px-8 space-y-2.5">
             <h3 className="text-[15px] font-semibold text-[#0e0e0e] tracking-tight">
               Academic &amp; CP edge
             </h3>
-            <p className="text-[14.5px] leading-[1.55] text-[#2a2927]">
-              B.Tech CS (AI &amp; ML) undergraduate at VIT Bhopal University (CGPA 8.69 / 10.00),
-              Codeforces Specialist (1421), 300+ LeetCode solved, and AlgoUniversity Hall of Fame.
-            </p>
+            <ScrollHighlightText
+              as="p"
+              className="text-[14.5px] leading-[1.55] text-[#2a2927]"
+              offset={['start 96%', 'end 82%']}
+              segments={[
+                {
+                  text: 'B.Tech CS (AI & ML) undergraduate at VIT Bhopal University (CGPA 8.69 / 10.00), Codeforces Specialist (1421), 300+ LeetCode solved, and AlgoUniversity Hall of Fame.',
+                },
+              ]}
+            />
           </div>
 
           <div className="md:pl-8 space-y-2.5">
             <h3 className="text-[15px] font-semibold text-[#0e0e0e] tracking-tight">
               How it ships
             </h3>
-            <p className="text-[14.5px] leading-[1.55] text-[#2a2927]">
-              Deterministic TypeScript schemas, ACID transactions, sub-second SSE and WebSocket
-              streams, and resilient local fallbacks.{' '}
-              <a href="#about" className="ref-ul font-medium text-[#0e0e0e]">
+            <div className="space-y-2">
+              <ScrollHighlightText
+                as="p"
+                className="text-[14.5px] leading-[1.55] text-[#2a2927]"
+                offset={['start 96%', 'end 82%']}
+                segments={[
+                  {
+                    text: 'Deterministic TypeScript schemas, ACID transactions, sub-second SSE and WebSocket streams, and resilient local fallbacks.',
+                  },
+                ]}
+              />
+              <a href="#about" className="ref-ul text-[14.5px] font-medium text-[#0e0e0e]">
                 About me
               </a>
-            </p>
+            </div>
           </div>
         </div>
       </div>

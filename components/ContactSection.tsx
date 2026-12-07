@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, X } from 'lucide-react';
-import MaskedWords from './MaskedWords';
+import ScrollHighlightText from './ScrollHighlightText';
 import SlideArrowButton from './SlideArrowButton';
 
 export default function ContactSection() {
@@ -42,9 +42,10 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-[12px] items-stretch">
           {/* Left Dark CTA Card (.cl-t) */}
           <div className="rounded-[20px] bg-[#0e0e0e] text-white p-7 sm:p-11 lg:p-14 flex flex-col justify-between gap-10 min-h-[460px] lg:min-h-[580px]">
-            <MaskedWords
+            <ScrollHighlightText
               as="h2"
               className="ref-h2 text-white max-w-[13ch]"
+              offset={['start 92%', 'center 52%']}
               segments={[
                 { text: 'Your next system starts with' },
                 { text: 'one short email.', accent: true },
@@ -124,15 +125,28 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Right Square Warm-Framed Clean Portrait (Zero Overlays) */}
-          <div className="rounded-[20px] overflow-hidden bg-gradient-to-br from-[#ff8420] via-[#f56c12] to-[#b8420a] p-4 sm:p-6 flex items-center justify-center min-h-[380px] lg:min-h-[580px]">
-            <div className="w-full h-full max-h-[520px] aspect-square rounded-[16px] overflow-hidden bg-[#0a0a0c] shadow-[0_24px_60px_rgba(42,12,2,0.38)]">
-              <img
-                src="/avatar.jpg"
-                alt="Samar Anand"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
+          {/* Right Edge-to-Edge Orange Canvas with Flush Cutout Portrait (Zero Inner Frame!) */}
+          <div
+            className="rounded-[20px] overflow-hidden relative flex items-end justify-center min-h-[380px] lg:min-h-[580px]"
+            style={{
+              background:
+                'radial-gradient(85% 95% at 50% 42%, #ffa043 0%, #ff8420 26%, #f56c12 58%, #b8420a 100%)',
+            }}
+          >
+            {/* Subtle Rim Aura Behind Cutout */}
+            <div
+              className="absolute inset-0 pointer-events-none mix-blend-screen opacity-75"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 58%, rgba(255, 224, 150, 0.7) 0%, transparent 65%)',
+              }}
+              aria-hidden="true"
+            />
+            <img
+              src="/avatar-cutout.png"
+              alt="Samar Anand"
+              className="relative z-10 w-auto h-[92%] max-h-[540px] object-contain object-bottom contrast-[1.04] saturate-[1.08] drop-shadow-[0_14px_40px_rgba(42,12,2,0.35)]"
+            />
           </div>
         </div>
       </div>
@@ -163,7 +177,8 @@ export default function ContactSection() {
                   Write to Samar Anand
                 </h3>
                 <p className="text-[13.5px] text-[#6e6a63]">
-                  Sends directly to <span className="text-[#0e0e0e] font-medium">samaranand9798@gmail.com</span>
+                  Sends directly to{' '}
+                  <span className="text-[#0e0e0e] font-medium">samaranand9798@gmail.com</span>
                 </p>
               </div>
 
