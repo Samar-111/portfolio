@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowRight,
   CheckCircle2,
   ExternalLink,
   Github,
@@ -18,6 +17,7 @@ export interface Project {
   title: string;
   subtitle: string;
   category:
+    | 'AI Outreach & NLP'
     | 'Multi-Agent & Autonomous AI'
     | 'AI & WebContainers'
     | 'Real-Time & Clinical AI'
@@ -27,6 +27,7 @@ export interface Project {
   fullDetails: string[];
   tech: string[];
   githubUrl: string;
+  demoUrl?: string;
   metrics: { label: string; value: string }[];
   featuredStat: string;
   featuredCaption: string;
@@ -43,37 +44,37 @@ export interface Project {
 
 export const projectsData: Project[] = [
   {
-    id: 'cartpilot-ai',
+    id: 'founderreach',
     index: '01',
-    title: 'CartPilot AI',
-    subtitle: 'Autonomous Multi-Agent Grocery Assistant & Workforce',
-    category: 'Multi-Agent & Autonomous AI',
+    title: 'FounderReach',
+    subtitle: 'AI-Powered Outreach Platform · 90 Startups & 176 Founders',
+    category: 'AI Outreach & NLP',
     description:
-      'Orchestrated an autonomous multi-agent grocery shopping platform using LangGraph, Next.js 14, and TypeScript, coordinating a 5-agent pipeline to assemble constraint-based grocery carts under strict budget caps and live inventory limits.',
+      'Orchestrated a full-stack AI outreach platform featuring 90 Indian startups and 176 founders, featuring multi-format resume parsing, an explainable 100-point TF-IDF matching engine, and grounded Ollama cold email generation.',
     fullDetails: [
-      'Orchestrated an autonomous multi-agent grocery shopping platform using LangGraph, Next.js 14, and TypeScript, coordinating a 5-agent pipeline (Planner, Researcher, Recommender, Cart Manager, Validator) to assemble constraint-based grocery carts.',
-      'Optimized a self-healing replanning cycle with LangGraph conditional routing, dynamically adjusting product quantities and replacing high-cost items to satisfy deterministic budget caps and live inventory limits.',
-      'Connected multi-city fulfillment across 20 Indian dark stores by querying real-time MongoDB catalog stock and localized pricing based on delivery pincodes, with resilient multi-tier query fallbacks.',
-      'Streamed real-time agent execution events to the frontend via Server-Sent Events (SSE), providing a live workflow timeline and an interactive proposal approval checkpoint before cart transfer.',
+      'Orchestrated a full-stack AI outreach platform featuring 90 Indian startups and 176 founders, with resume parsing to extract skills, education, experience, and interests from PDF, DOCX, and TXT files.',
+      'Optimized an explainable 100-point founder matching engine using 5 weighted factors and TF-IDF cosine similarity to rank opportunities based on skills, domain, experience, role, and location.',
+      'Developed REST APIs and database workflows using Next.js API Routes, Prisma ORM, and SQLite, implementing Zod validation, founder discovery, filtering, and outreach tracking.',
+      'Streamed optional Ollama LLM inference with deterministic fallback for factually grounded cold email generation, enforcing 80–130 word limits and transparent DNS MX-based email checks.',
     ],
-    tech: ['LangGraph', 'Next.js 14', 'TypeScript', 'MongoDB Atlas', 'SSE', 'Gemini API'],
-    githubUrl: 'https://github.com/Samar-111/CartPilot-AI',
+    tech: ['Next.js 15', 'TypeScript', 'Prisma', 'SQLite', 'TF-IDF', 'Ollama', 'Zod'],
+    githubUrl: 'https://github.com/Samar-111/-cold-emailing-tool',
+    demoUrl: 'https://cold-emailing-tool.vercel.app/',
     metrics: [
-      { label: 'Dark Stores', value: '20 Cities' },
-      { label: 'Workforce', value: '5 Agents' },
-      { label: 'Replanning', value: 'Self-Healing' },
+      { label: 'Startups', value: '90 Indexed' },
+      { label: 'Founders', value: '176 Profiles' },
+      { label: 'Match Score', value: '100-Pt TF-IDF' },
     ],
-    featuredStat: '5',
-    featuredCaption: 'autonomous LangGraph agents across 20 dark stores',
+    featuredStat: '176',
+    featuredCaption: 'founders across 90 Indian startups · 100-pt explainable match',
     cardTheme: 'white',
     visualMock: {
-      header: 'LANGGRAPH MULTI-AGENT STATEGRAPH',
-      status: 'LIVE SSE STREAMING',
-      tags: ['Planner', 'Researcher', 'Recommender', 'Cart Manager', 'Validator'],
-      details:
-        'Deterministic integer paise calculation · Automated replanning loops (max 3 retries)',
-      canvasBg: 'bg-gradient-to-br from-[#064e44] via-[#065f52] to-[#022c26]',
-      highlightLine: 'Assemble budget-capped carts across 20 Indian dark stores.',
+      header: 'EXPLAINABLE TF-IDF FOUNDER MATCHER',
+      status: 'OLLAMA + DETERMINISTIC FALLBACK',
+      tags: ['Resume Parser (PDF/DOCX)', '5-Factor Match Score', '80–130w Cold Email', 'DNS MX Check'],
+      details: '90 Indian startups & 176 founders · Prisma ORM + SQLite outreach workflow',
+      canvasBg: 'bg-gradient-to-br from-[#1b1410] via-[#3a2010] to-[#ff4d1f]/45',
+      highlightLine: 'Match talent to founders with transparent 100-point scoring.',
     },
   },
   {
@@ -90,8 +91,9 @@ export const projectsData: Project[] = [
       'Automated real-time queue prioritization using MongoDB transactions, allowing higher-priority ESI 1–4 patients to automatically move ahead in the queue.',
       'Connected Nurse Station, Doctor Workbench, and ER Lobby dashboards through bi-directional Socket.io communication, with the frontend deployed on Vercel and backend on Render.',
     ],
-    tech: ['React 18', 'Node.js', 'Express.js', 'Socket.io', 'MongoDB', 'ACID Locks'],
+    tech: ['React 18', 'Node.js', 'Express.js', 'Socket.io', 'Zod', 'MongoDB', 'ACID Locks'],
     githubUrl: 'https://github.com/Samar-111/MedQueue-AI',
+    demoUrl: 'https://med-queue-ai.vercel.app/',
     metrics: [
       { label: 'Triage Tiers', value: 'ESI 1-4' },
       { label: 'Dashboards', value: '3 Workbenches' },
@@ -123,8 +125,9 @@ export const projectsData: Project[] = [
       'Configured Google and GitHub OAuth authentication using NextAuth v5 and persisted user workspaces and project data with Prisma and MongoDB.',
       'Created an interactive terminal and file explorer using xterm.js and WebContainers, supporting browser-based file creation, editing, and project execution without local setup.',
     ],
-    tech: ['Next.js 15', 'TypeScript', 'WebContainers', 'Monaco Editor', 'Prisma', 'xterm.js'],
+    tech: ['Next.js 15', 'TypeScript', 'WebContainers', 'Monaco Editor', 'Prisma', 'MongoDB', 'xterm.js'],
     githubUrl: 'https://github.com/Samar-111/VibeCode',
+    demoUrl: 'https://vibe-code-sage.vercel.app/',
     metrics: [
       { label: 'Frameworks', value: '6 Supported' },
       { label: 'Sandbox', value: 'WebContainers' },
@@ -143,8 +146,42 @@ export const projectsData: Project[] = [
     },
   },
   {
-    id: 'nexus-cart',
+    id: 'cartpilot-ai',
     index: '04',
+    title: 'CartPilot AI',
+    subtitle: 'Autonomous Multi-Agent Grocery Assistant & Workforce',
+    category: 'Multi-Agent & Autonomous AI',
+    description:
+      'Orchestrated an autonomous multi-agent grocery shopping platform using LangGraph, Next.js 14, and TypeScript, coordinating a 5-agent pipeline to assemble constraint-based grocery carts under strict budget caps and live inventory limits.',
+    fullDetails: [
+      'Orchestrated an autonomous multi-agent grocery shopping platform using LangGraph, Next.js 14, and TypeScript, coordinating a 5-agent pipeline (Planner, Researcher, Recommender, Cart Manager, Validator) to assemble constraint-based grocery carts.',
+      'Optimized a self-healing replanning cycle with LangGraph conditional routing, dynamically adjusting product quantities and replacing high-cost items to satisfy deterministic budget caps and live inventory limits.',
+      'Connected multi-city fulfillment across 20 Indian dark stores by querying real-time MongoDB catalog stock and localized pricing based on delivery pincodes, with resilient multi-tier query fallbacks.',
+      'Streamed real-time agent execution events to the frontend via Server-Sent Events (SSE), providing a live workflow timeline and an interactive proposal approval checkpoint before cart transfer.',
+    ],
+    tech: ['LangGraph', 'Next.js 14', 'TypeScript', 'MongoDB Atlas', 'SSE', 'Gemini API'],
+    githubUrl: 'https://github.com/Samar-111/CartPilot-AI',
+    metrics: [
+      { label: 'Dark Stores', value: '20 Cities' },
+      { label: 'Workforce', value: '5 Agents' },
+      { label: 'Replanning', value: 'Self-Healing' },
+    ],
+    featuredStat: '5',
+    featuredCaption: 'autonomous LangGraph agents across 20 dark stores',
+    cardTheme: 'sand',
+    visualMock: {
+      header: 'LANGGRAPH MULTI-AGENT STATEGRAPH',
+      status: 'LIVE SSE STREAMING',
+      tags: ['Planner', 'Researcher', 'Recommender', 'Cart Manager', 'Validator'],
+      details:
+        'Deterministic integer paise calculation · Automated replanning loops (max 3 retries)',
+      canvasBg: 'bg-gradient-to-br from-[#064e44] via-[#065f52] to-[#022c26]',
+      highlightLine: 'Assemble budget-capped carts across 20 Indian dark stores.',
+    },
+  },
+  {
+    id: 'nexus-cart',
+    index: '05',
     title: 'Nexus Cart',
     subtitle: 'Voice-Powered Shopping Assistant & NLP Engine',
     category: 'Voice & NLP',
@@ -164,7 +201,7 @@ export const projectsData: Project[] = [
     ],
     featuredStat: '<250ms',
     featuredCaption: 'speech-to-intent command classification · 94% precision',
-    cardTheme: 'sand',
+    cardTheme: 'white',
     visualMock: {
       header: 'SPEECH NLP COMMAND PIPELINE',
       status: '94% NLP PRECISION',
@@ -176,7 +213,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 'job-portal',
-    index: '05',
+    index: '06',
     title: 'Job Portal',
     subtitle: 'Remote Job Aggregator & Microservices Search',
     category: 'Full Stack & Microservices',
@@ -196,7 +233,7 @@ export const projectsData: Project[] = [
     ],
     featuredStat: '1,000+',
     featuredCaption: 'live remote jobs indexed with 40% fewer API fetches',
-    cardTheme: 'white',
+    cardTheme: 'dark',
     visualMock: {
       header: 'REMOTIVE API INGESTION PIPELINE',
       status: '99.8% AVAILABILITY',
@@ -208,7 +245,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 'hyperion-ai',
-    index: '06',
+    index: '07',
     title: 'Hyperion AI',
     subtitle: 'Natural Language to SQL Database Assistant',
     category: 'Real-Time & Clinical AI',
@@ -242,9 +279,10 @@ export const projectsData: Project[] = [
 
 const categories = [
   'All',
-  'Multi-Agent & Autonomous AI',
+  'AI Outreach & NLP',
   'Real-Time & Clinical AI',
   'AI & WebContainers',
+  'Multi-Agent & Autonomous AI',
   'Voice & NLP',
   'Full Stack & Microservices',
 ];
@@ -272,8 +310,8 @@ export default function PortfolioSection() {
 
           <div className="md:text-right space-y-2 max-w-md">
             <p className="text-[14.5px] text-[#2a2927] leading-relaxed">
-              Six production-grade architectures across multi-agent AI, clinical systems, and
-              browser sandboxes.
+              Seven production-grade architectures across AI outreach, multi-agent systems, clinical
+              triage, and browser sandboxes.
             </p>
             <a
               href="https://github.com/Samar-111"
@@ -318,7 +356,6 @@ export default function PortfolioSection() {
               ? 'bg-[#ece9e3] text-[#0e0e0e] border-black/10'
               : 'bg-white text-[#0e0e0e] border-black/10';
             const muteText = isDark ? 'text-white/60' : 'text-[#6e6a63]';
-            const bodyText = isDark ? 'text-white/80' : 'text-[#2a2927]';
             const borderColor = isDark ? 'border-white/15' : 'border-black/10';
             const tagBorder = isDark
               ? 'border-white/25 text-white/90'
@@ -336,7 +373,7 @@ export default function PortfolioSection() {
                     {/* Top Index & Category */}
                     <div className={`flex items-center justify-between ref-mono text-[12px] ${muteText}`}>
                       <span>
-                        {project.index} / {String(filteredProjects.length).padStart(2, '0')}
+                        {String(idx + 1).padStart(2, '0')} / {String(filteredProjects.length).padStart(2, '0')}
                       </span>
                       <span>{project.category}</span>
                     </div>
@@ -385,13 +422,25 @@ export default function PortfolioSection() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2.5">
                         <SlideArrowButton
                           label="View case study"
                           onClick={() => setActiveModalProject(project)}
                           variant={isDark ? 'inverted' : 'dark'}
                           cursorLabel="Inspect"
                         />
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`w-[46px] h-[46px] rounded-full border ${tagBorder} flex items-center justify-center hover:bg-[#ff4d1f] hover:border-[#ff4d1f] hover:text-white transition-colors`}
+                            title={`Open ${project.title} Live Demo`}
+                            aria-label={`Open ${project.title} Live Demo`}
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        )}
                         <a
                           href={project.githubUrl}
                           target="_blank"
@@ -556,13 +605,24 @@ export default function PortfolioSection() {
 
               {/* Actions */}
               <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-black/10">
-                <SlideArrowButton
-                  label="View GitHub Repository"
-                  href={activeModalProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="accent"
-                />
+                <div className="flex flex-wrap items-center gap-3">
+                  <SlideArrowButton
+                    label="View GitHub Repository"
+                    href={activeModalProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="accent"
+                  />
+                  {activeModalProject.demoUrl && (
+                    <SlideArrowButton
+                      label="Live Demo"
+                      href={activeModalProject.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="ghost"
+                    />
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={() => setActiveModalProject(null)}

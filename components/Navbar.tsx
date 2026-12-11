@@ -9,9 +9,9 @@ const capabilityPreviews = [
   {
     num: '01',
     title: 'AI & Multi-Agent Systems',
-    desc: 'LangGraph 5-agent pipelines, deterministic safety guards, RAG, and Gemini structured tooling.',
+    desc: 'LangGraph 5-agent pipelines, TF-IDF cosine ranking, RAG, Gemini & Ollama tooling.',
     href: '#skills',
-    tag: 'LangGraph · Gemini · RAG',
+    tag: 'LangGraph · TF-IDF · RAG',
     bg: 'from-[#181512] via-[#261a12] to-[#ff4d1f]/25',
   },
   {
@@ -25,7 +25,7 @@ const capabilityPreviews = [
   {
     num: '03',
     title: 'Languages & Core CS',
-    desc: 'C++ STL, TypeScript, Python, Java, DSA (300+ LeetCode), and Codeforces Specialist (1421).',
+    desc: 'C++, Python, JavaScript, TypeScript, SQL, DSA (300+ LeetCode), and Codeforces Specialist (1421).',
     href: '#skills',
     tag: 'C++ · TypeScript · Python',
     bg: 'from-[#17121e] via-[#23192f] to-[#a855f7]/20',
@@ -33,9 +33,9 @@ const capabilityPreviews = [
   {
     num: '04',
     title: 'Databases, Cloud & DevOps',
-    desc: 'MongoDB ACID transactions, PostgreSQL, Prisma ORM, Docker containers, and Azure DP-900.',
+    desc: 'MongoDB ACID transactions, PostgreSQL, SQLite, Prisma ORM, Docker, AWS & Azure DP-900.',
     href: '#skills',
-    tag: 'MongoDB · Prisma · Azure',
+    tag: 'MongoDB · Prisma · AWS',
     bg: 'from-[#101c16] via-[#14291e] to-[#22c55e]/20',
   },
 ];
@@ -340,7 +340,7 @@ export default function Navbar() {
               >
                 <span className="flex items-start gap-2">
                   <span>Works</span>
-                  <span className="ref-mono text-[12px] text-white/50">06</span>
+                  <span className="ref-mono text-[12px] text-white/50">07</span>
                 </span>
               </a>
 

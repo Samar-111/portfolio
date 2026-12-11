@@ -46,7 +46,7 @@ const martianMono = Martian_Mono({
 export const metadata: Metadata = {
   title: 'Samar Anand — AI & Full Stack Engineer',
   description:
-    'Portfolio of Samar Anand — B.Tech Computer Science (AI & ML) at VIT Bhopal University (CGPA: 8.69 / 10.00). Architect of CartPilot AI, MedQueue AI, VibeCode, and Nexus Cart.',
+    'Portfolio of Samar Anand — B.Tech Computer Science (AI & ML) at VIT Bhopal University (CGPA: 8.69 / 10.00). Creator of FounderReach, MedQueue AI, VibeCode, and CartPilot AI.',
 };
 
 export default function RootLayout({

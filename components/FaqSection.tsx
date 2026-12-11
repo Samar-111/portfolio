@@ -9,8 +9,8 @@ const faqs = [
     a: 'I am targeting Software Engineering, AI Engineering, and Full-Stack / Distributed Systems roles (full-time 2027 grad as well as high-impact engineering internships).',
   },
   {
-    q: 'How does CartPilot AI prevent LLM budget or stock hallucinations?',
-    a: 'CartPilot AI separates LLM reasoning from financial calculations by computing prices strictly in deterministic integer paise, enforcing Zod schemas, and running a self-healing LangGraph validation loop against live MongoDB catalog inventory across 20 dark stores.',
+    q: 'How does FounderReach match candidates with startup founders without hallucinations?',
+    a: 'FounderReach parses PDF, DOCX, and TXT resumes and runs a transparent 100-point scoring engine across 5 weighted factors with TF-IDF cosine similarity over 90 Indian startups and 176 founders, streaming optional Ollama LLM cold emails (80–130 words) with deterministic fallback and DNS MX verification.',
   },
   {
     q: 'How does MedQueue AI handle external AI rate limits or concurrent updates?',
@@ -19,6 +19,10 @@ const faqs = [
   {
     q: 'How does VibeCode execute 6 web frameworks directly inside the browser?',
     a: 'VibeCode boots Node.js environments inside WebContainers directly in the browser tab alongside Monaco Editor and an xterm.js interactive shell, backed by Google Gemini and local Ollama code intelligence.',
+  },
+  {
+    q: 'How does CartPilot AI prevent LLM budget or stock hallucinations?',
+    a: 'CartPilot AI separates LLM reasoning from financial calculations by computing prices strictly in deterministic integer paise, enforcing Zod schemas, and running a self-healing LangGraph validation loop against live MongoDB catalog inventory across 20 dark stores.',
   },
   {
     q: 'What is your background in competitive programming and core CS?',

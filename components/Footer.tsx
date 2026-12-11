@@ -83,12 +83,12 @@ export default function Footer() {
               <ul className="space-y-2 text-[14px] font-medium">
                 <li>
                   <a
-                    href="https://github.com/Samar-111/CartPilot-AI"
+                    href="https://github.com/Samar-111/-cold-emailing-tool"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white/90 hover:text-[#ff4d1f] transition-colors"
                   >
-                    CartPilot AI
+                    FounderReach
                   </a>
                 </li>
                 <li>
@@ -113,22 +113,22 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
+                    href="https://github.com/Samar-111/CartPilot-AI"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/90 hover:text-[#ff4d1f] transition-colors"
+                  >
+                    CartPilot AI
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="https://github.com/Samar-111/voice-shopping-assistant"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white/90 hover:text-[#ff4d1f] transition-colors"
                   >
                     Nexus Cart
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/Samar-111/job-portal"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/90 hover:text-[#ff4d1f] transition-colors"
-                  >
-                    Job Portal
                   </a>
                 </li>
               </ul>

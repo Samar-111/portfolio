@@ -25,20 +25,24 @@ const experiences = [
 ];
 
 const tools = [
-  'LangGraph',
   'Next.js 15',
   'TypeScript',
   'React 18',
   'Node.js',
   'Express.js',
+  'FastAPI',
+  'LangGraph',
+  'TF-IDF',
+  'Ollama',
   'Socket.io',
   'MongoDB',
   'PostgreSQL',
-  'FastAPI',
+  'SQLite',
   'Prisma ORM',
   'C++',
   'Python',
   'Docker',
+  'AWS',
   'Azure DP-900',
 ];
 
